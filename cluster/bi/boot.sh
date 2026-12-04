@@ -10,4 +10,5 @@ trap 'rm -f /tmp/fraudshield-charts.zip' EXIT
 superset import-dashboards -p /tmp/fraudshield-charts.zip -u admin
 rm -f /tmp/fraudshield-charts.zip
 trap - EXIT
-exec gunicorn -b 0.0.0.0:8088 -w 1 --threads 4 --timeout 120 'superset.app:create_app()'
+# The demo uses SQLite metadata, so requests that write logs run serially.
+exec gunicorn -b 0.0.0.0:8088 -w 1 --threads 1 --timeout 120 'superset.app:create_app()'
