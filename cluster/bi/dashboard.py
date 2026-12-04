@@ -1,12 +1,30 @@
 """Fabrique un export Superset v1 avec les paramètres de ce déploiement."""
 import json
 import os
+import time
 from urllib.parse import quote
 from uuid import uuid5, NAMESPACE_URL
 from zipfile import ZipFile, ZIP_DEFLATED
 
 def uid(name):
     return str(uuid5(NAMESPACE_URL, "https://fraudshield.local/bi/" + name))
+
+def wait_for_cube():
+    import psycopg2
+    from contextlib import closing
+
+    deadline = time.monotonic() + 600
+    while True:
+        try:
+            with closing(psycopg2.connect(host="warehouse", dbname="fraudshield",
+                    user="bi_reader", password=os.environ["BI_PASSWORD"], connect_timeout=4)) as connection:
+                with connection.cursor() as cursor:
+                    cursor.execute("SELECT 1 FROM public.cube LIMIT 1")
+            return
+        except psycopg2.Error:
+            if time.monotonic() >= deadline:
+                raise RuntimeError("Le cube Gold est indisponible. Vérifier le DAG Airflow et le rôle bi_reader.") from None
+            time.sleep(5)
 
 def write_bundle(filename):
     version = "1.0.0"
@@ -75,5 +93,6 @@ def write_bundle(filename):
 
 if __name__ == "__main__":
     os.umask(0o077)
+    wait_for_cube()
     write_bundle("/tmp/fraudshield-charts.zip")
 
