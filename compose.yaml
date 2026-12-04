@@ -1,0 +1,25 @@
+name: fraudshield
+services:
+  console:
+    image: node:24-alpine
+    working_dir: /app
+    command: ["node", "serve.js"]
+    user: node
+    restart: unless-stopped
+    read_only: true
+    environment:
+      FRAUDSHIELD_HOST: 0.0.0.0
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - ./serve.js:/app/serve.js:ro
+      - ./index.html:/app/index.html:ro
+      - ./console:/app/console:ro
+      - ./model:/app/model:ro
+      - ./cluster/data/export:/app/cluster/data/export:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8765/').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s

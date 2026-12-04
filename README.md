@@ -11,6 +11,10 @@ Plateforme décisionnelle de détection des fraudes sur transactions financière
 
 Sous Windows, `Demarrer.cmd` lance la console en loopback lorsque Node.js est disponible. Avec ce serveur, **Sources de données → Suivre le cluster** actualise toutes les 15 secondes l’instantané produit par la pile Docker. Les données importées et les décisions locales sont stockées par le navigateur pour l’origine courante. Pour retrouver ses revues, ouvrir la console avec la même adresse.
 
+## Retrouver la console dans Docker Desktop
+
+À la racine du projet, lancer `docker compose up -d` pour créer le projet **fraudshield**. Dans **Containers**, développer **fraudshield**, puis cliquer sur le port **8765** du service **console**. Le fichier `Ouvrir-FraudShield.url` ouvre la même adresse. Si le projet est arrêté, le bouton ▶ de Docker Desktop le redémarre. Docker relance le conteneur au redémarrage du moteur si vous l’avez laissé tourner.
+
 ## Exécuter la chaîne distribuée
 
 Le [guide du cluster](cluster/README.md) contient les commandes Docker Compose, les adresses des services et le protocole de démonstration. Le fichier [docker-compose.yml](cluster/docker-compose.yml) est situé dans ce même dossier.

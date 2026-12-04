@@ -21,8 +21,9 @@ const server = http.createServer((req, res) => {
   });
 });
 const port = Number(process.env.FRAUDSHIELD_PORT || 8765);
+const host = process.env.FRAUDSHIELD_HOST || "127.0.0.1";
 server.on("error", err => { console.error("Démarrage impossible.", err.message); process.exitCode=1; });
-server.listen(port,"127.0.0.1",() => {
+server.listen(port,host,() => {
   const url = "http://127.0.0.1:"+server.address().port+"/";
   console.log("FraudShield · "+url+"\nCtrl+C pour arrêter la console.");
   if(process.argv.includes("--open") && process.platform==="win32") {
