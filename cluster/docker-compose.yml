@@ -1,7 +1,7 @@
 name: fraudshield-academic
 x-engine: &engine
   image: fraudshield-academic-engine:1
-  build: .
+  pull_policy: never
   environment: &common
     MLFLOW_TRACKING_URI: http://mlflow:5000
     DB_PASSWORD: ${DB_PASSWORD:?Initialiser les secrets}
@@ -95,6 +95,7 @@ services:
       retries: 30
   engine:
     <<: *engine
+    build: .
     depends_on:
       mlflow: {condition: service_healthy}
       warehouse: {condition: service_healthy}
