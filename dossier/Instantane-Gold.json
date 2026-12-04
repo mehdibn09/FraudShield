@@ -1,0 +1,1239 @@
+{
+  "model_version": "8ed4ef5e9d1d4ae8850700fcbdd3cf6c",
+  "threshold": 0.59,
+  "metrics": {
+    "tp": 9,
+    "fp": 76,
+    "tn": 545,
+    "fn": 10,
+    "accuracy": 0.865625,
+    "precision": 0.10588235294117647,
+    "recall": 0.47368421052631576,
+    "f1": 0.17307692307692307,
+    "pr_auc": 0.09731637140287172,
+    "roc_auc": 0.8421900161030592
+  },
+  "generated_at": "2026-12-04T18:47:36.258120+00:00",
+  "kpis": {
+    "transactions": 3073,
+    "alerts": 582,
+    "suspicion_rate": 0.18939147412951512,
+    "suspicious_amount": 15841788.25
+  },
+  "by_step": [
+    {
+      "step": 1,
+      "transactions": 32,
+      "alerts": 6
+    },
+    {
+      "step": 2,
+      "transactions": 32,
+      "alerts": 6
+    },
+    {
+      "step": 3,
+      "transactions": 32,
+      "alerts": 9
+    },
+    {
+      "step": 4,
+      "transactions": 32,
+      "alerts": 6
+    },
+    {
+      "step": 5,
+      "transactions": 32,
+      "alerts": 6
+    },
+    {
+      "step": 6,
+      "transactions": 32,
+      "alerts": 6
+    },
+    {
+      "step": 7,
+      "transactions": 32,
+      "alerts": 7
+    },
+    {
+      "step": 8,
+      "transactions": 32,
+      "alerts": 2
+    },
+    {
+      "step": 9,
+      "transactions": 32,
+      "alerts": 3
+    },
+    {
+      "step": 10,
+      "transactions": 32,
+      "alerts": 7
+    },
+    {
+      "step": 11,
+      "transactions": 32,
+      "alerts": 7
+    },
+    {
+      "step": 12,
+      "transactions": 32,
+      "alerts": 6
+    },
+    {
+      "step": 13,
+      "transactions": 32,
+      "alerts": 3
+    },
+    {
+      "step": 14,
+      "transactions": 32,
+      "alerts": 10
+    },
+    {
+      "step": 15,
+      "transactions": 32,
+      "alerts": 10
+    },
+    {
+      "step": 16,
+      "transactions": 32,
+      "alerts": 6
+    },
+    {
+      "step": 17,
+      "transactions": 32,
+      "alerts": 7
+    },
+    {
+      "step": 18,
+      "transactions": 32,
+      "alerts": 7
+    },
+    {
+      "step": 19,
+      "transactions": 32,
+      "alerts": 7
+    },
+    {
+      "step": 20,
+      "transactions": 32,
+      "alerts": 11
+    },
+    {
+      "step": 21,
+      "transactions": 32,
+      "alerts": 11
+    },
+    {
+      "step": 22,
+      "transactions": 32,
+      "alerts": 2
+    },
+    {
+      "step": 23,
+      "transactions": 32,
+      "alerts": 7
+    },
+    {
+      "step": 24,
+      "transactions": 32,
+      "alerts": 8
+    },
+    {
+      "step": 25,
+      "transactions": 32,
+      "alerts": 11
+    },
+    {
+      "step": 26,
+      "transactions": 32,
+      "alerts": 6
+    },
+    {
+      "step": 27,
+      "transactions": 32,
+      "alerts": 10
+    },
+    {
+      "step": 28,
+      "transactions": 32,
+      "alerts": 5
+    },
+    {
+      "step": 29,
+      "transactions": 32,
+      "alerts": 7
+    },
+    {
+      "step": 30,
+      "transactions": 32,
+      "alerts": 8
+    },
+    {
+      "step": 31,
+      "transactions": 32,
+      "alerts": 8
+    },
+    {
+      "step": 32,
+      "transactions": 32,
+      "alerts": 2
+    },
+    {
+      "step": 33,
+      "transactions": 32,
+      "alerts": 8
+    },
+    {
+      "step": 34,
+      "transactions": 32,
+      "alerts": 4
+    },
+    {
+      "step": 35,
+      "transactions": 32,
+      "alerts": 6
+    },
+    {
+      "step": 36,
+      "transactions": 32,
+      "alerts": 4
+    },
+    {
+      "step": 37,
+      "transactions": 32,
+      "alerts": 4
+    },
+    {
+      "step": 38,
+      "transactions": 32,
+      "alerts": 8
+    },
+    {
+      "step": 39,
+      "transactions": 32,
+      "alerts": 10
+    },
+    {
+      "step": 40,
+      "transactions": 32,
+      "alerts": 12
+    },
+    {
+      "step": 41,
+      "transactions": 32,
+      "alerts": 9
+    },
+    {
+      "step": 42,
+      "transactions": 32,
+      "alerts": 9
+    },
+    {
+      "step": 43,
+      "transactions": 32,
+      "alerts": 7
+    },
+    {
+      "step": 44,
+      "transactions": 32,
+      "alerts": 3
+    },
+    {
+      "step": 45,
+      "transactions": 32,
+      "alerts": 7
+    },
+    {
+      "step": 46,
+      "transactions": 32,
+      "alerts": 8
+    },
+    {
+      "step": 47,
+      "transactions": 32,
+      "alerts": 7
+    },
+    {
+      "step": 48,
+      "transactions": 32,
+      "alerts": 9
+    },
+    {
+      "step": 49,
+      "transactions": 32,
+      "alerts": 5
+    },
+    {
+      "step": 50,
+      "transactions": 32,
+      "alerts": 7
+    },
+    {
+      "step": 51,
+      "transactions": 32,
+      "alerts": 9
+    },
+    {
+      "step": 52,
+      "transactions": 32,
+      "alerts": 4
+    },
+    {
+      "step": 53,
+      "transactions": 32,
+      "alerts": 7
+    },
+    {
+      "step": 54,
+      "transactions": 32,
+      "alerts": 6
+    },
+    {
+      "step": 55,
+      "transactions": 32,
+      "alerts": 5
+    },
+    {
+      "step": 56,
+      "transactions": 32,
+      "alerts": 9
+    },
+    {
+      "step": 57,
+      "transactions": 32,
+      "alerts": 5
+    },
+    {
+      "step": 58,
+      "transactions": 32,
+      "alerts": 5
+    },
+    {
+      "step": 59,
+      "transactions": 32,
+      "alerts": 2
+    },
+    {
+      "step": 60,
+      "transactions": 32,
+      "alerts": 6
+    },
+    {
+      "step": 61,
+      "transactions": 32,
+      "alerts": 2
+    },
+    {
+      "step": 62,
+      "transactions": 32,
+      "alerts": 4
+    },
+    {
+      "step": 63,
+      "transactions": 32,
+      "alerts": 8
+    },
+    {
+      "step": 64,
+      "transactions": 32,
+      "alerts": 2
+    },
+    {
+      "step": 65,
+      "transactions": 32,
+      "alerts": 4
+    },
+    {
+      "step": 66,
+      "transactions": 32,
+      "alerts": 10
+    },
+    {
+      "step": 67,
+      "transactions": 32,
+      "alerts": 4
+    },
+    {
+      "step": 68,
+      "transactions": 32,
+      "alerts": 4
+    },
+    {
+      "step": 69,
+      "transactions": 32,
+      "alerts": 6
+    },
+    {
+      "step": 70,
+      "transactions": 32,
+      "alerts": 10
+    },
+    {
+      "step": 71,
+      "transactions": 32,
+      "alerts": 7
+    },
+    {
+      "step": 72,
+      "transactions": 32,
+      "alerts": 8
+    },
+    {
+      "step": 73,
+      "transactions": 32,
+      "alerts": 2
+    },
+    {
+      "step": 74,
+      "transactions": 32,
+      "alerts": 7
+    },
+    {
+      "step": 75,
+      "transactions": 32,
+      "alerts": 6
+    },
+    {
+      "step": 76,
+      "transactions": 32,
+      "alerts": 10
+    },
+    {
+      "step": 77,
+      "transactions": 32,
+      "alerts": 3
+    },
+    {
+      "step": 78,
+      "transactions": 32,
+      "alerts": 2
+    },
+    {
+      "step": 79,
+      "transactions": 32,
+      "alerts": 3
+    },
+    {
+      "step": 80,
+      "transactions": 32,
+      "alerts": 4
+    },
+    {
+      "step": 81,
+      "transactions": 32,
+      "alerts": 3
+    },
+    {
+      "step": 82,
+      "transactions": 32,
+      "alerts": 4
+    },
+    {
+      "step": 83,
+      "transactions": 32,
+      "alerts": 9
+    },
+    {
+      "step": 84,
+      "transactions": 32,
+      "alerts": 1
+    },
+    {
+      "step": 85,
+      "transactions": 32,
+      "alerts": 5
+    },
+    {
+      "step": 86,
+      "transactions": 32,
+      "alerts": 4
+    },
+    {
+      "step": 87,
+      "transactions": 32,
+      "alerts": 3
+    },
+    {
+      "step": 88,
+      "transactions": 32,
+      "alerts": 7
+    },
+    {
+      "step": 89,
+      "transactions": 32,
+      "alerts": 5
+    },
+    {
+      "step": 90,
+      "transactions": 32,
+      "alerts": 1
+    },
+    {
+      "step": 91,
+      "transactions": 32,
+      "alerts": 3
+    },
+    {
+      "step": 92,
+      "transactions": 32,
+      "alerts": 4
+    },
+    {
+      "step": 93,
+      "transactions": 32,
+      "alerts": 3
+    },
+    {
+      "step": 94,
+      "transactions": 32,
+      "alerts": 3
+    },
+    {
+      "step": 95,
+      "transactions": 32,
+      "alerts": 8
+    },
+    {
+      "step": 96,
+      "transactions": 32,
+      "alerts": 10
+    },
+    {
+      "step": 97,
+      "transactions": 1,
+      "alerts": 1
+    }
+  ],
+  "by_type": [
+    {
+      "type": "CASH_IN",
+      "transactions": 519,
+      "alerts": 0
+    },
+    {
+      "type": "CASH_OUT",
+      "transactions": 817,
+      "alerts": 326
+    },
+    {
+      "type": "DEBIT",
+      "transactions": 81,
+      "alerts": 0
+    },
+    {
+      "type": "PAYMENT",
+      "transactions": 1074,
+      "alerts": 0
+    },
+    {
+      "type": "TRANSFER",
+      "transactions": 582,
+      "alerts": 256
+    }
+  ],
+  "recent_alerts": [
+    {
+      "id": "e38a9a7ab979a5ba8f2699f38877e0a45f66c5234ab7b40213191e67a1ea16b4",
+      "step": 97,
+      "type": "TRANSFER",
+      "amount": 10800.0,
+      "score": 0.9049684775916826
+    },
+    {
+      "id": "45ad28064dbfff2486c8da1860132c77946c98dcc4396ba18ef87af4bd1747dc",
+      "step": 96,
+      "type": "TRANSFER",
+      "amount": 15365.75,
+      "score": 0.825041766754626
+    },
+    {
+      "id": "7d2096173a66e5221a195cfad064984df4d86e852c4a45ed77c8e5763886d0c5",
+      "step": 96,
+      "type": "CASH_OUT",
+      "amount": 1564.31,
+      "score": 0.8217687524179386
+    },
+    {
+      "id": "0b0a75a717733c83ea24c2edf7c841e1eb553f2b4f0efc33e08bb55381a4fe62",
+      "step": 96,
+      "type": "CASH_OUT",
+      "amount": 7728.08,
+      "score": 0.7329733904106528
+    },
+    {
+      "id": "e66750d6b40e5ea9a5e67df0aba945dea30b813e6a09858c2cc302cbabe8371c",
+      "step": 96,
+      "type": "CASH_OUT",
+      "amount": 51893.33,
+      "score": 0.7291649835529832
+    },
+    {
+      "id": "c5973b5d20e2ea24e36e204e5cdd48c980b5e42952c61212c9851d87547ac80a",
+      "step": 96,
+      "type": "CASH_OUT",
+      "amount": 14068.28,
+      "score": 0.6669128465222016
+    },
+    {
+      "id": "33df31d8f150abc30fdd65897bf0f6eab7d4ab1768754511184fc5bf9987b998",
+      "step": 96,
+      "type": "TRANSFER",
+      "amount": 19572.93,
+      "score": 0.6664804129750633
+    },
+    {
+      "id": "4a05280584b5d34e4dc128534efb157e9e241bb59c11ef9caf15ac076bfd731c",
+      "step": 96,
+      "type": "CASH_OUT",
+      "amount": 8783.2,
+      "score": 0.6651152813237491
+    },
+    {
+      "id": "76651d3025b49c681392f8092ddd27aebfec061d13a51c4fcb4576a0c6b9ff1a",
+      "step": 96,
+      "type": "TRANSFER",
+      "amount": 11636.45,
+      "score": 0.6441447058383248
+    },
+    {
+      "id": "ec254ac41c01982f31415a5a423847192f9015c9a07a8bda7ba0e2b7f9057fe5",
+      "step": 96,
+      "type": "TRANSFER",
+      "amount": 34091.79,
+      "score": 0.6437201197303474
+    },
+    {
+      "id": "af72dc96034ceb00909550a3084f47c918459b8bf7115bc864519a86e7eac2ad",
+      "step": 96,
+      "type": "CASH_OUT",
+      "amount": 1858.28,
+      "score": 0.5942772201889943
+    },
+    {
+      "id": "3e047dfbc2253295601f148ab946edfabd5b3f03b10148b4d6c4f50c0fc7ac43",
+      "step": 95,
+      "type": "TRANSFER",
+      "amount": 57166.63,
+      "score": 0.9146930207111024
+    },
+    {
+      "id": "c89becd32c5c7d2e48a9cdc8a31b0bddaab1d0899dfdc39e2ac7d489a1bc535c",
+      "step": 95,
+      "type": "CASH_OUT",
+      "amount": 12007.3,
+      "score": 0.7823036317361243
+    },
+    {
+      "id": "6f0f64b0b076ae6e855d49f68ea188fba0bfe2134bd3752c8fe22dc6b72d1d7a",
+      "step": 95,
+      "type": "TRANSFER",
+      "amount": 100065.27,
+      "score": 0.7671041757751387
+    },
+    {
+      "id": "27fcc91200335bbef7ce17e272441caf75e51b57e9abb5016c1023a67e1ae91b",
+      "step": 95,
+      "type": "TRANSFER",
+      "amount": 4193.32,
+      "score": 0.7062855812072337
+    },
+    {
+      "id": "65a8d08e1d7a688cd791c6cd8758012c94a20703a865dd713666955d4e437d42",
+      "step": 95,
+      "type": "CASH_OUT",
+      "amount": 339704.19,
+      "score": 0.70577648347749
+    },
+    {
+      "id": "5c9ab72d6b926ab509d353dc335fb9b1af68fc414dc4a7392fa8fbbf3746f476",
+      "step": 95,
+      "type": "TRANSFER",
+      "amount": 19287.19,
+      "score": 0.6573695276648177
+    },
+    {
+      "id": "2c45fcd6caa961033b28cf0396f0b3ee6ef4ea04f42906c304017e7c94152007",
+      "step": 95,
+      "type": "CASH_OUT",
+      "amount": 19232.14,
+      "score": 0.6508500284173846
+    },
+    {
+      "id": "6699354e6f9c468a47b8fddffda78484e153cfdb17c34df767201c4fbe73f1dd",
+      "step": 95,
+      "type": "CASH_OUT",
+      "amount": 10488.91,
+      "score": 0.6276128593527968
+    },
+    {
+      "id": "6299c39308897f7175ffd3f9d49e3c07db4e0de1065c2cdcec8836efee886a98",
+      "step": 94,
+      "type": "CASH_OUT",
+      "amount": 32137.2,
+      "score": 0.792280362057873
+    },
+    {
+      "id": "05fe590a105e23ab918393b6c32236536cff12e56153755ae9009463e97db384",
+      "step": 94,
+      "type": "CASH_OUT",
+      "amount": 32841.3,
+      "score": 0.7240272902407712
+    },
+    {
+      "id": "b7a67adec92ae078c6f60ecc35a8c4b5fa792a22f2d82798c51e8ea1f2d8af9a",
+      "step": 94,
+      "type": "CASH_OUT",
+      "amount": 3551.0,
+      "score": 0.717580336559736
+    },
+    {
+      "id": "c9cac158558afa80ba2aa7ab514f7db9678151fba52d0f023811258268b23539",
+      "step": 93,
+      "type": "CASH_OUT",
+      "amount": 7190.32,
+      "score": 0.7033284303130318
+    },
+    {
+      "id": "63dfebff30a245b4c94f4efb564e913f8b71b053a4a9fb07b33cd91a35c2cd26",
+      "step": 93,
+      "type": "CASH_OUT",
+      "amount": 30772.96,
+      "score": 0.663855750120986
+    },
+    {
+      "id": "b8841cd0c4f491bbb4a93ba51e34575386020fe140a1758a374d47eb98cead94",
+      "step": 93,
+      "type": "CASH_OUT",
+      "amount": 6722.24,
+      "score": 0.6040033985139142
+    },
+    {
+      "id": "c65a6fa7b788a658ec890a8fcd10bf1adf4e4099fa312a8caa904c3f13e81865",
+      "step": 92,
+      "type": "CASH_OUT",
+      "amount": 43644.39,
+      "score": 0.8599485563369007
+    },
+    {
+      "id": "2ef54e49950a4c8b2863b6149ea612f767e68014fed0b22adbf5cc1fce45bc48",
+      "step": 92,
+      "type": "TRANSFER",
+      "amount": 75304.8,
+      "score": 0.7376305801978857
+    },
+    {
+      "id": "412afb5c81fcbefef00a1a0ccd02e4662dc7df493c87b32bc6dc8cc40051bde2",
+      "step": 92,
+      "type": "TRANSFER",
+      "amount": 40040.62,
+      "score": 0.7267597476539328
+    },
+    {
+      "id": "e923c6ca422617d0bfbfb535725ce07e28cca588b2132e65abdb398592022572",
+      "step": 92,
+      "type": "CASH_OUT",
+      "amount": 19811.98,
+      "score": 0.6971553937270973
+    },
+    {
+      "id": "abe5f1e2f8a2772fc424f99fd9249f29f402b23d71069e6655bbfcdbd55d2dab",
+      "step": 91,
+      "type": "CASH_OUT",
+      "amount": 33979.98,
+      "score": 0.8415768478712563
+    },
+    {
+      "id": "d563a61e12f22b6a65baba74b9ecaef5b29bbe71193133375be16597e8643bf3",
+      "step": 91,
+      "type": "CASH_OUT",
+      "amount": 22502.42,
+      "score": 0.8083257254549727
+    },
+    {
+      "id": "30fdd2e3b8a832d404ec410f4d39f942b9f4049ef286787e8e97d559a9ebb787",
+      "step": 91,
+      "type": "TRANSFER",
+      "amount": 29232.73,
+      "score": 0.7584274063934315
+    },
+    {
+      "id": "857caeda57c0c669ace1005b7eb8c2fbef6ef666a3c13458ed0543424b0c3732",
+      "step": 90,
+      "type": "CASH_OUT",
+      "amount": 742.35,
+      "score": 0.6111155710064637
+    },
+    {
+      "id": "2679f11de990e0fc5ebaf17438c8da87e4135d850c1b537c4edf598b7ecf984e",
+      "step": 89,
+      "type": "CASH_OUT",
+      "amount": 9195.09,
+      "score": 0.7000494295199193
+    },
+    {
+      "id": "f0932028c56a891f34d22e211a86d8a749e32f44f42575c983822321d1aa7e98",
+      "step": 89,
+      "type": "CASH_OUT",
+      "amount": 11016.71,
+      "score": 0.6966515506469917
+    },
+    {
+      "id": "87a60c2ee4b0ac15a1c7990491f3b52699a9cbcac24c77e68c47937c80ffa249",
+      "step": 89,
+      "type": "CASH_OUT",
+      "amount": 4500.79,
+      "score": 0.6621285653904696
+    },
+    {
+      "id": "0667d7532938d50ed486611286d51ee76066022359043a676ade0df97eda0802",
+      "step": 89,
+      "type": "CASH_OUT",
+      "amount": 7451.58,
+      "score": 0.6417232732300353
+    },
+    {
+      "id": "9dcdf2cce9880bc9795dbbd0739e0c42d34a38669e09c549a10bcc51b71244b9",
+      "step": 89,
+      "type": "CASH_OUT",
+      "amount": 3626.92,
+      "score": 0.6041610868337302
+    },
+    {
+      "id": "36104c24c07fd3fbeb33b4859a8323aa3170fec5919bd77088dfedec56b4bf2b",
+      "step": 88,
+      "type": "TRANSFER",
+      "amount": 14866.81,
+      "score": 0.7338722810961521
+    },
+    {
+      "id": "c529e1969be2215163a1c3e846df456acf16fd08d8c2ff6f6ec6e70583355316",
+      "step": 88,
+      "type": "CASH_OUT",
+      "amount": 3759.0,
+      "score": 0.7330073911622975
+    },
+    {
+      "id": "fb29e3479353762d8074d5f49f04a89ef4b8a21d18e834a46bceec6676105f2b",
+      "step": 88,
+      "type": "TRANSFER",
+      "amount": 3895.14,
+      "score": 0.7053794035191351
+    },
+    {
+      "id": "1554a99ee13781e99a7c4b6e972276e7aab6885f5c20135a2eff96ba12a238be",
+      "step": 88,
+      "type": "TRANSFER",
+      "amount": 44492.86,
+      "score": 0.6385275847579532
+    },
+    {
+      "id": "9fcb30d0c97cf070471af273ba1bd2544eb66a429e45f5cc2bf716dade55079e",
+      "step": 88,
+      "type": "TRANSFER",
+      "amount": 6170.85,
+      "score": 0.6269824555476301
+    },
+    {
+      "id": "16df10ed20686e498a177302e84e78d5d0d438e1b081b260a7c772a2fb56aed4",
+      "step": 88,
+      "type": "TRANSFER",
+      "amount": 26555.99,
+      "score": 0.6121159924395856
+    },
+    {
+      "id": "66ff150d11632925e9bcc39829692650285148918553ce8a665bcc59cb62934b",
+      "step": 88,
+      "type": "TRANSFER",
+      "amount": 10104.99,
+      "score": 0.601645143856387
+    },
+    {
+      "id": "6ab7d8899c7611e3b0782d0f20b32acfa3e61f190b27a60051ade228e59c26e6",
+      "step": 87,
+      "type": "CASH_OUT",
+      "amount": 9167.12,
+      "score": 0.7432751427477027
+    },
+    {
+      "id": "e1bf56b1c38f5580355db65669e4519a1a11434645589d45509a8811302bb185",
+      "step": 87,
+      "type": "CASH_OUT",
+      "amount": 8273.78,
+      "score": 0.7200520623641282
+    },
+    {
+      "id": "0ca3eb50c3313cd1bb5116a4fe6882b11d997db369d46e3ff30b609a88f5e7da",
+      "step": 87,
+      "type": "TRANSFER",
+      "amount": 33108.32,
+      "score": 0.6021003160497356
+    },
+    {
+      "id": "4ff3b33599d836e0f70b4961c9924fe2c3c23ffc2cb10405bfa99307120e1be8",
+      "step": 86,
+      "type": "CASH_OUT",
+      "amount": 13640.78,
+      "score": 0.7443316195363466
+    },
+    {
+      "id": "5bc1b6549090ee19315adddf3944b7835000381cbfa3cd42adb35256da9b0c77",
+      "step": 86,
+      "type": "CASH_OUT",
+      "amount": 6246.63,
+      "score": 0.6664394427082369
+    },
+    {
+      "id": "a0d4121c8082af01eba4e2be5fc40831ed6466a164fb1a5e66fd4c818f820bc3",
+      "step": 86,
+      "type": "TRANSFER",
+      "amount": 2484.56,
+      "score": 0.6547341520552697
+    },
+    {
+      "id": "104edd661675bc8e827a6916b0f171a6f2502c62d39e252140f00843919d6b0d",
+      "step": 86,
+      "type": "CASH_OUT",
+      "amount": 12321.56,
+      "score": 0.5998991501726938
+    },
+    {
+      "id": "6b3edfa62ecce1e752049b9e22b88cb8368c1a4869ca5e40b1836dc2299efff6",
+      "step": 85,
+      "type": "CASH_OUT",
+      "amount": 75233.47,
+      "score": 0.8095428276768128
+    },
+    {
+      "id": "c7e16d7d5b9581c9518829150ff5c6f328ac764acdccf1a7911d2a9102f08ec7",
+      "step": 85,
+      "type": "CASH_OUT",
+      "amount": 12965.68,
+      "score": 0.7600586920593705
+    },
+    {
+      "id": "4c01b6d0c166acd6e64f35f77b2395787cc8d61960a4faa953d93aed633cb2d2",
+      "step": 85,
+      "type": "CASH_OUT",
+      "amount": 9676.32,
+      "score": 0.6592565476243448
+    },
+    {
+      "id": "1ff5b64c74047b5a5782da615b5323f0996845798fdcdfb72f05f7f4a345bf3b",
+      "step": 85,
+      "type": "TRANSFER",
+      "amount": 6334.34,
+      "score": 0.6484410931079069
+    },
+    {
+      "id": "e67dce494962c71d146f57f55ae44c54535b74d8a3364735b76169ffa7e66111",
+      "step": 85,
+      "type": "CASH_OUT",
+      "amount": 12066.43,
+      "score": 0.6436359905254246
+    },
+    {
+      "id": "2ac2b86f49d71f29c1e65e9cfd0da88ebf446e1af4d90f11e680aa24151d8431",
+      "step": 84,
+      "type": "TRANSFER",
+      "amount": 26326.99,
+      "score": 0.6307965891222669
+    },
+    {
+      "id": "02ee27580580c53b61753256e62a7a381c0eafed0443214487bb3b4d6e7b942d",
+      "step": 83,
+      "type": "TRANSFER",
+      "amount": 26907.63,
+      "score": 0.7365684727055468
+    },
+    {
+      "id": "61567e20efceee0a02030ac8532e2cce786a575436476e23ea2d0be93df8d430",
+      "step": 83,
+      "type": "TRANSFER",
+      "amount": 701.78,
+      "score": 0.6962171212063182
+    },
+    {
+      "id": "232d69a4b5b7b601a5ed8dae00a8c28e04bc29f4c9daee7f1017abd57264630f",
+      "step": 83,
+      "type": "CASH_OUT",
+      "amount": 74765.52,
+      "score": 0.6904339717403416
+    },
+    {
+      "id": "23ebf09929fbff1697f8bb2675262ef59fc82d854814e8ef19c5da4737fb7fea",
+      "step": 83,
+      "type": "TRANSFER",
+      "amount": 15759.48,
+      "score": 0.6801708557384537
+    },
+    {
+      "id": "d36492efb5ecd0e5bbf9a745bb7d9978586a03d5950e827cf065e8a88f62407a",
+      "step": 83,
+      "type": "CASH_OUT",
+      "amount": 1501.25,
+      "score": 0.6488183177878912
+    },
+    {
+      "id": "2a5ca13bd37ad384ce1cefd655eb1653235d5374e382e853634ab53e35642933",
+      "step": 83,
+      "type": "TRANSFER",
+      "amount": 7605.8,
+      "score": 0.6258958099406751
+    },
+    {
+      "id": "f3c7dadc0c40b4b51ab3b9544c46f793832840bdab0f07b8181be2c76df45e0c",
+      "step": 83,
+      "type": "CASH_OUT",
+      "amount": 11469.69,
+      "score": 0.617295966279111
+    },
+    {
+      "id": "8dc5b0d6e9d8173419fd4f2d4447671cf3d5c37dda0d5079f22d4b54152360fe",
+      "step": 83,
+      "type": "CASH_OUT",
+      "amount": 4185.05,
+      "score": 0.6170957374517954
+    },
+    {
+      "id": "b03ddc28285fc607de711979584ae84eed8981e6f376b5c5a03bba6b6c1cab97",
+      "step": 83,
+      "type": "TRANSFER",
+      "amount": 1819.05,
+      "score": 0.6064474112357334
+    },
+    {
+      "id": "bf20dfa0698be65e7a8570ca8cfd77894ca8d2de4c3ec579093dab5febb53efe",
+      "step": 82,
+      "type": "TRANSFER",
+      "amount": 22543.24,
+      "score": 0.8751920250313787
+    },
+    {
+      "id": "ce9dec674716106176efb367b3a2f6560f6cd67085905063de85544e9caed5e0",
+      "step": 82,
+      "type": "CASH_OUT",
+      "amount": 120837.81,
+      "score": 0.8052671928652835
+    },
+    {
+      "id": "31d3c9870f0042f8054f5fa4f9e13c596485d59c51a71207ec2b4a6456c5c0f1",
+      "step": 82,
+      "type": "TRANSFER",
+      "amount": 53285.5,
+      "score": 0.8022599479661758
+    },
+    {
+      "id": "7b3e50b98e75febc9cbb828cb75d750800ab8ea0f485113f55198e4fdc92306f",
+      "step": 82,
+      "type": "CASH_OUT",
+      "amount": 93486.48,
+      "score": 0.7945077490280916
+    },
+    {
+      "id": "5481a954712fa1328f7bb3cb0831761bfd973a2f9d1763f0ed9489920cff092a",
+      "step": 81,
+      "type": "TRANSFER",
+      "amount": 18000.58,
+      "score": 0.7973849966575739
+    },
+    {
+      "id": "1819a916192e8bda2a67bcc2e9b96606e77051e306d9463d437af163aab633fe",
+      "step": 81,
+      "type": "CASH_OUT",
+      "amount": 51416.49,
+      "score": 0.7931747278262227
+    },
+    {
+      "id": "0b1f773be731d959a11a7c7164e3d274584ef4313bd540de04cbb0b9922ddc1a",
+      "step": 81,
+      "type": "CASH_OUT",
+      "amount": 40836.1,
+      "score": 0.7062262320492387
+    },
+    {
+      "id": "80d0bb9ba1746ba73eccf4a2ff7e1b4271a1477d507cacfb4793e4c1015dd095",
+      "step": 80,
+      "type": "CASH_OUT",
+      "amount": 645932.84,
+      "score": 0.9035732206595509
+    },
+    {
+      "id": "71a25db9c153333116eaec45e9597499f7aa77509a4054b3e1ef6e1bdd5db585",
+      "step": 80,
+      "type": "TRANSFER",
+      "amount": 3203.1,
+      "score": 0.8020680111649712
+    },
+    {
+      "id": "a2ad1d94ab19c52c8faec2b69b493caba55db647e534090d7876e60e95447458",
+      "step": 80,
+      "type": "TRANSFER",
+      "amount": 89158.6,
+      "score": 0.7579158094321703
+    },
+    {
+      "id": "658e096aed93b077b89eca35afe14bf3c9c7653af7c7316184f5b4da8f9e1904",
+      "step": 80,
+      "type": "TRANSFER",
+      "amount": 2410.08,
+      "score": 0.6184152212059092
+    },
+    {
+      "id": "371f944a3ccdae6e3a1d3cb13ce7402702a4c3d6ab98cef09235650f9a306dc0",
+      "step": 79,
+      "type": "CASH_OUT",
+      "amount": 15102.11,
+      "score": 0.8018269415522405
+    },
+    {
+      "id": "4fc7fc9febe20d476399f207364ab0f1be8b5bd256aa3611cd2053047683b3bd",
+      "step": 79,
+      "type": "TRANSFER",
+      "amount": 1352.22,
+      "score": 0.6951228934445901
+    },
+    {
+      "id": "35538cf290cb380f81e007cb7a0c7d978999222f90817b78c2a972a6344a8ba0",
+      "step": 79,
+      "type": "CASH_OUT",
+      "amount": 31922.8,
+      "score": 0.6079556050732857
+    },
+    {
+      "id": "341c01f157c8b8c7634b21f96f5383e5e255bcd8b5b327248c2c0193b59e2a0b",
+      "step": 78,
+      "type": "TRANSFER",
+      "amount": 26995.01,
+      "score": 0.8373768822648004
+    },
+    {
+      "id": "a0ef9c7b4b2c882602793b3eb0d194b73d82671f01d9037a1ed0019345c17f81",
+      "step": 78,
+      "type": "CASH_OUT",
+      "amount": 43545.94,
+      "score": 0.6389818267928136
+    },
+    {
+      "id": "341a79fcdf6ac2cbcaa819336c1c0b71a7f99e197d734f9fde056d84bd48abe5",
+      "step": 77,
+      "type": "TRANSFER",
+      "amount": 7745.52,
+      "score": 0.8054622018603176
+    },
+    {
+      "id": "31677faf2e8733cc8bdf9ab3a9fd537016757bbce07af29857e976a90c9cfb1f",
+      "step": 77,
+      "type": "CASH_OUT",
+      "amount": 13052.35,
+      "score": 0.6823013362108266
+    },
+    {
+      "id": "f00ea06636d41d6c9922a4cb27eed9abd70888aa8f1f079f9de1c9f0ad89293e",
+      "step": 77,
+      "type": "TRANSFER",
+      "amount": 7253.17,
+      "score": 0.6737922612929816
+    },
+    {
+      "id": "bde3659b2c6ec2a49a76d8015ab22384e64649000099708dc617405d7b282371",
+      "step": 76,
+      "type": "CASH_OUT",
+      "amount": 464783.28,
+      "score": 0.9233386202225716
+    },
+    {
+      "id": "5b78bd24ae936a7ead21787252ffb8cba176a4a0c59dda17ad1009c85ce8c3e0",
+      "step": 76,
+      "type": "CASH_OUT",
+      "amount": 52667.95,
+      "score": 0.8600684407785215
+    },
+    {
+      "id": "fcacf69d9ccc03dcc2f1cd8971b5491607076ff767e39a0b33dd00373727d966",
+      "step": 76,
+      "type": "TRANSFER",
+      "amount": 44235.87,
+      "score": 0.8222781414633926
+    },
+    {
+      "id": "780ee334143386f570378d903708e66e2b7e3c48832a71d3ba13cb74578bc39f",
+      "step": 76,
+      "type": "CASH_OUT",
+      "amount": 8594.97,
+      "score": 0.8063710206608767
+    },
+    {
+      "id": "4411496edec0a4ae5f768217122d6b6b7929f9e3da1d287803a01582fe5ba5c6",
+      "step": 76,
+      "type": "CASH_OUT",
+      "amount": 112896.66,
+      "score": 0.7779787515370555
+    },
+    {
+      "id": "21d034f3f94d5e5330304dcb18c4935f82f532a8beba921a1e0f2d2c11e5f523",
+      "step": 76,
+      "type": "CASH_OUT",
+      "amount": 38362.53,
+      "score": 0.761376094715182
+    },
+    {
+      "id": "931ab946dbe9ca02f8f7f698f3802cc91aacd56cde708ffcf940d812a5b7230a",
+      "step": 76,
+      "type": "CASH_OUT",
+      "amount": 3035.71,
+      "score": 0.7172442032614124
+    },
+    {
+      "id": "02c0eae4e150241a8ba64d9476f42848f3ebe5a55e13c040b175d278c5038d9d",
+      "step": 76,
+      "type": "TRANSFER",
+      "amount": 7746.44,
+      "score": 0.6948704446101714
+    },
+    {
+      "id": "c9b9b8b30dc404848192bc4e779075c607b8e1160b9e0df508be5027b6e70875",
+      "step": 76,
+      "type": "TRANSFER",
+      "amount": 3623.02,
+      "score": 0.6608726728607786
+    },
+    {
+      "id": "34c0e27687d911ebbd1cef6b7b353f2455ee0c895094caa3bff8c6d8fa2a9b6a",
+      "step": 76,
+      "type": "CASH_OUT",
+      "amount": 10712.12,
+      "score": 0.6413008332006312
+    },
+    {
+      "id": "772557beca4a42e286b3b476c5a2ac4b96c72bf7b8e4d0e2a0039ccd50837266",
+      "step": 75,
+      "type": "TRANSFER",
+      "amount": 10664.0,
+      "score": 0.8945883732765956
+    },
+    {
+      "id": "772cde6c49b3c76427e9b6a11ec4d2b7a43750c436f06e8a76b1d9ec2ab0e8fc",
+      "step": 75,
+      "type": "CASH_OUT",
+      "amount": 15853.1,
+      "score": 0.8423679619976095
+    },
+    {
+      "id": "1d9e2f8d3c76953d0a0914e602b8ce8ec70d4348fb3bc25b0b886b90bd613ee9",
+      "step": 75,
+      "type": "CASH_OUT",
+      "amount": 4787.62,
+      "score": 0.7408288603532969
+    },
+    {
+      "id": "1ad5e403acf31d606c261bac68945529cb8d09f263a6404b0311ad4b88046e95",
+      "step": 75,
+      "type": "TRANSFER",
+      "amount": 4033.7,
+      "score": 0.6862058295070199
+    }
+  ]
+}

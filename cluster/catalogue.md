@@ -2,8 +2,7 @@
 
 | Actif | Grain | Source et destination | Accès |
 | --- | --- | --- | --- |
-| Bronze batch | Ligne reçue | CSV vers Delta Bronze | Exploitant |
-| Bronze stream | Partition et offset Kafka | Kafka Connect vers Delta Bronze | Exploitant |
+| Bronze | Ligne CSV ou message Kafka avec partition et offset | Historique et Kafka Connect vers Delta Bronze | Exploitant |
 | Silver | Transaction dédupliquée | Bronze contrôlé par Great Expectations vers préparation ML et Gold | Ingénierie |
 | Rejets | Enregistrement rejeté et motif | Contrôles Silver vers diagnostic | Exploitant |
 | Gold | Transaction et score actif | Silver et modèle MLlib vers agrégats | Ingénierie |

@@ -17,11 +17,10 @@ Le [guide du cluster](cluster/README.md) contient les commandes Docker Compose, 
 
 ```mermaid
 flowchart LR
-  CSV[Historique CSV] --> B[Delta Bronze batch]
+  CSV[Historique CSV] --> B[Delta Bronze]
   Replay[Rejeu CSV] --> Connect[Kafka Connect]
-  Connect --> Kafka --> S[Delta Bronze stream]
+  Connect --> Kafka --> B
   B --> Q[Great Expectations et Spark]
-  S --> Q
   Q --> Silver[Delta Silver]
   Silver --> ML[Spark MLlib]
   ML --> MF[MLflow]
@@ -34,7 +33,7 @@ flowchart LR
   Engine[Pipeline] --> Monitoring[Prometheus et Grafana]
 ```
 
-En mode Lambda, le chargement historique et le flux ont chacun leur table Bronze. La couche Gold consolide les transactions qualifiées pour servir les indicateurs. Le retour analyste de la console est stocké dans le navigateur et reste indépendant de l’entraînement.
+En mode Lambda, le chargement historique et le flux écrivent dans la table Bronze avec une provenance distincte. Silver réconcilie les opérations par identifiant. La couche Gold consolide les transactions qualifiées et leurs prédictions pour servir les indicateurs. Le retour analyste de la console est stocké dans le navigateur et reste indépendant de l’entraînement.
 
 ## Vérifier les résultats locaux
 
@@ -45,6 +44,12 @@ node model/verify.js
 La forêt aléatoire a été sélectionnée sur la validation chronologique. Sur les 6 400 observations du test synthétique final, elle a signalé 156 transactions, dont 71 fraudes. Le test contient 117 fraudes. Le rappel est de 60,68 %, la précision de 45,51 %, le F1 de 0,5201 et l’aire sous la courbe précision-rappel de 0,3685. Les montants sont exprimés en unités monétaires du simulateur. Les résultats concernent le générateur livré. L’entraînement distribué suit son propre protocole et produit son propre export.
 
 [Description du modèle local et protocole de reproduction](model/README.md)
+
+## Résultats de la démonstration Docker
+
+Le premier DAG a terminé avec succès. Great Expectations a validé quatre contrôles et MLflow a enregistré les deux candidats Spark. Le rejeu de 16 opérations historiques conserve le total de 3 072 transactions. Une opération inédite fait passer Gold à 3 073 transactions et 582 alertes. Le premier micro-lot a pris 46,7 secondes sur le poste de test. Cette recette porte sur le générateur distribué à petite échelle.
+
+Dans la console, importer l’[instantané Gold vérifié](dossier/Instantane-Gold.json) depuis **Sources de données** pour consulter les agrégats et les métriques Spark de cette exécution. Les deux pipelines MLlib entraînés sont livrés dans `model/mllib-recette`, avec leur [manifeste de sélection](model/mllib-recette/active.json). Un nouveau DAG entraîne et publie les candidats à partir du jeu configuré sur le cluster.
 
 ## Dossier de soutenance
 
