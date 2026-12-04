@@ -5,6 +5,8 @@ RUN pip install --no-cache-dir pyspark==3.5.3 delta-spark==3.2.1 great-expectati
 WORKDIR /opt/fraudshield
 # Resolve Maven artifacts while building so runtime services can use the cache.
 RUN spark-submit --master local[1] --conf spark.jars.repositories=https://repo.maven.apache.org/maven2 --packages io.delta:delta-spark_2.12:3.2.1,org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.3 --class org.apache.spark.examples.SparkPi /dev/null 2>&1 | tee /tmp/deps.log && test -s /root/.ivy2/jars/io.delta_delta-spark_2.12-3.2.1.jar && test -s /root/.ivy2/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar
+# MLflow 2.17 uses the pool API available in SQLAlchemy 2.0.
+RUN pip install --no-cache-dir sqlalchemy==2.0.36 && python -c 'from mlflow.store.tracking.sqlalchemy_store import SqlAlchemyStore'
 COPY jobs jobs
 CMD ["python","jobs/task_server.py"]
 
