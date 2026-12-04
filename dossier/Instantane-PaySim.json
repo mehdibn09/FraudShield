@@ -1,0 +1,3243 @@
+{
+  "model_version": "4e926cad320845ee89c90de2c0065ea6",
+  "threshold": 0.71,
+  "metrics": {
+    "tp": 50,
+    "fp": 0,
+    "tn": 4155,
+    "fn": 3,
+    "accuracy": 0.999287072243346,
+    "precision": 1.0,
+    "recall": 0.9433962264150944,
+    "f1": 0.970873786407767,
+    "pr_auc": 0.9724837007855875,
+    "roc_auc": 0.9987285153145788
+  },
+  "dataset": {
+    "name": "PaySim · Kaggle",
+    "url": "https://www.kaggle.com/datasets/ealaxi/paysim1",
+    "source_file": "PS_20174392719_1491204439457_log.csv",
+    "archive_sha256": "f7eef9ffad5cfa64a034143a5c9b30491d189420b273d5ad5723ca40b596613d",
+    "source_rows": 6362620,
+    "input_rows": 150000,
+    "fraud_rows": 205,
+    "selection": "Échantillon aléatoire uniforme sur tout le fichier, graine 712",
+    "chronological_splits": [
+      {
+        "transactions": 141086,
+        "frauds": 105
+      },
+      {
+        "transactions": 4706,
+        "frauds": 47
+      },
+      {
+        "transactions": 4208,
+        "frauds": 53
+      }
+    ]
+  },
+  "generated_at": "2026-12-04T19:26:19.024420+00:00",
+  "kpis": {
+    "transactions": 150000,
+    "alerts": 206,
+    "suspicion_rate": 0.0013733333333333334,
+    "suspicious_amount": 325644263.46
+  },
+  "by_step": [
+    {
+      "step": 1,
+      "transactions": 68,
+      "alerts": 0
+    },
+    {
+      "step": 2,
+      "transactions": 28,
+      "alerts": 1
+    },
+    {
+      "step": 3,
+      "transactions": 15,
+      "alerts": 0
+    },
+    {
+      "step": 4,
+      "transactions": 10,
+      "alerts": 0
+    },
+    {
+      "step": 5,
+      "transactions": 8,
+      "alerts": 0
+    },
+    {
+      "step": 6,
+      "transactions": 38,
+      "alerts": 0
+    },
+    {
+      "step": 7,
+      "transactions": 169,
+      "alerts": 1
+    },
+    {
+      "step": 8,
+      "transactions": 516,
+      "alerts": 0
+    },
+    {
+      "step": 9,
+      "transactions": 840,
+      "alerts": 0
+    },
+    {
+      "step": 10,
+      "transactions": 826,
+      "alerts": 0
+    },
+    {
+      "step": 11,
+      "transactions": 871,
+      "alerts": 0
+    },
+    {
+      "step": 12,
+      "transactions": 837,
+      "alerts": 0
+    },
+    {
+      "step": 13,
+      "transactions": 867,
+      "alerts": 0
+    },
+    {
+      "step": 14,
+      "transactions": 1030,
+      "alerts": 1
+    },
+    {
+      "step": 15,
+      "transactions": 1141,
+      "alerts": 0
+    },
+    {
+      "step": 16,
+      "transactions": 952,
+      "alerts": 0
+    },
+    {
+      "step": 17,
+      "transactions": 994,
+      "alerts": 0
+    },
+    {
+      "step": 18,
+      "transactions": 1141,
+      "alerts": 0
+    },
+    {
+      "step": 19,
+      "transactions": 1217,
+      "alerts": 0
+    },
+    {
+      "step": 20,
+      "transactions": 940,
+      "alerts": 0
+    },
+    {
+      "step": 21,
+      "transactions": 441,
+      "alerts": 0
+    },
+    {
+      "step": 22,
+      "transactions": 310,
+      "alerts": 1
+    },
+    {
+      "step": 23,
+      "transactions": 137,
+      "alerts": 0
+    },
+    {
+      "step": 24,
+      "transactions": 70,
+      "alerts": 0
+    },
+    {
+      "step": 25,
+      "transactions": 33,
+      "alerts": 1
+    },
+    {
+      "step": 26,
+      "transactions": 10,
+      "alerts": 0
+    },
+    {
+      "step": 27,
+      "transactions": 1,
+      "alerts": 0
+    },
+    {
+      "step": 32,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 33,
+      "transactions": 548,
+      "alerts": 0
+    },
+    {
+      "step": 34,
+      "transactions": 744,
+      "alerts": 0
+    },
+    {
+      "step": 35,
+      "transactions": 728,
+      "alerts": 0
+    },
+    {
+      "step": 36,
+      "transactions": 987,
+      "alerts": 0
+    },
+    {
+      "step": 37,
+      "transactions": 789,
+      "alerts": 1
+    },
+    {
+      "step": 38,
+      "transactions": 789,
+      "alerts": 0
+    },
+    {
+      "step": 39,
+      "transactions": 588,
+      "alerts": 0
+    },
+    {
+      "step": 40,
+      "transactions": 817,
+      "alerts": 0
+    },
+    {
+      "step": 41,
+      "transactions": 845,
+      "alerts": 0
+    },
+    {
+      "step": 42,
+      "transactions": 1028,
+      "alerts": 0
+    },
+    {
+      "step": 43,
+      "transactions": 1060,
+      "alerts": 0
+    },
+    {
+      "step": 44,
+      "transactions": 914,
+      "alerts": 1
+    },
+    {
+      "step": 45,
+      "transactions": 448,
+      "alerts": 2
+    },
+    {
+      "step": 46,
+      "transactions": 255,
+      "alerts": 0
+    },
+    {
+      "step": 47,
+      "transactions": 204,
+      "alerts": 1
+    },
+    {
+      "step": 48,
+      "transactions": 121,
+      "alerts": 0
+    },
+    {
+      "step": 49,
+      "transactions": 10,
+      "alerts": 0
+    },
+    {
+      "step": 56,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 61,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 64,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 65,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 69,
+      "transactions": 2,
+      "alerts": 2
+    },
+    {
+      "step": 74,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 76,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 84,
+      "transactions": 2,
+      "alerts": 2
+    },
+    {
+      "step": 93,
+      "transactions": 120,
+      "alerts": 0
+    },
+    {
+      "step": 94,
+      "transactions": 261,
+      "alerts": 0
+    },
+    {
+      "step": 95,
+      "transactions": 144,
+      "alerts": 0
+    },
+    {
+      "step": 96,
+      "transactions": 173,
+      "alerts": 0
+    },
+    {
+      "step": 97,
+      "transactions": 11,
+      "alerts": 0
+    },
+    {
+      "step": 102,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 109,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 118,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 119,
+      "transactions": 119,
+      "alerts": 0
+    },
+    {
+      "step": 120,
+      "transactions": 72,
+      "alerts": 0
+    },
+    {
+      "step": 121,
+      "transactions": 19,
+      "alerts": 1
+    },
+    {
+      "step": 122,
+      "transactions": 8,
+      "alerts": 0
+    },
+    {
+      "step": 123,
+      "transactions": 1,
+      "alerts": 0
+    },
+    {
+      "step": 129,
+      "transactions": 494,
+      "alerts": 1
+    },
+    {
+      "step": 130,
+      "transactions": 782,
+      "alerts": 0
+    },
+    {
+      "step": 131,
+      "transactions": 893,
+      "alerts": 0
+    },
+    {
+      "step": 132,
+      "transactions": 832,
+      "alerts": 0
+    },
+    {
+      "step": 133,
+      "transactions": 795,
+      "alerts": 0
+    },
+    {
+      "step": 134,
+      "transactions": 764,
+      "alerts": 1
+    },
+    {
+      "step": 135,
+      "transactions": 631,
+      "alerts": 0
+    },
+    {
+      "step": 136,
+      "transactions": 711,
+      "alerts": 0
+    },
+    {
+      "step": 137,
+      "transactions": 774,
+      "alerts": 1
+    },
+    {
+      "step": 138,
+      "transactions": 723,
+      "alerts": 1
+    },
+    {
+      "step": 139,
+      "transactions": 1089,
+      "alerts": 0
+    },
+    {
+      "step": 140,
+      "transactions": 911,
+      "alerts": 1
+    },
+    {
+      "step": 141,
+      "transactions": 369,
+      "alerts": 1
+    },
+    {
+      "step": 142,
+      "transactions": 287,
+      "alerts": 0
+    },
+    {
+      "step": 143,
+      "transactions": 202,
+      "alerts": 0
+    },
+    {
+      "step": 144,
+      "transactions": 81,
+      "alerts": 1
+    },
+    {
+      "step": 145,
+      "transactions": 26,
+      "alerts": 2
+    },
+    {
+      "step": 146,
+      "transactions": 14,
+      "alerts": 0
+    },
+    {
+      "step": 147,
+      "transactions": 4,
+      "alerts": 0
+    },
+    {
+      "step": 148,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 153,
+      "transactions": 461,
+      "alerts": 1
+    },
+    {
+      "step": 154,
+      "transactions": 712,
+      "alerts": 0
+    },
+    {
+      "step": 155,
+      "transactions": 757,
+      "alerts": 0
+    },
+    {
+      "step": 156,
+      "transactions": 709,
+      "alerts": 1
+    },
+    {
+      "step": 157,
+      "transactions": 708,
+      "alerts": 0
+    },
+    {
+      "step": 158,
+      "transactions": 691,
+      "alerts": 0
+    },
+    {
+      "step": 159,
+      "transactions": 664,
+      "alerts": 1
+    },
+    {
+      "step": 160,
+      "transactions": 634,
+      "alerts": 0
+    },
+    {
+      "step": 161,
+      "transactions": 808,
+      "alerts": 0
+    },
+    {
+      "step": 162,
+      "transactions": 997,
+      "alerts": 1
+    },
+    {
+      "step": 163,
+      "transactions": 1098,
+      "alerts": 1
+    },
+    {
+      "step": 164,
+      "transactions": 919,
+      "alerts": 0
+    },
+    {
+      "step": 165,
+      "transactions": 395,
+      "alerts": 0
+    },
+    {
+      "step": 166,
+      "transactions": 271,
+      "alerts": 0
+    },
+    {
+      "step": 167,
+      "transactions": 193,
+      "alerts": 0
+    },
+    {
+      "step": 168,
+      "transactions": 89,
+      "alerts": 0
+    },
+    {
+      "step": 169,
+      "transactions": 46,
+      "alerts": 0
+    },
+    {
+      "step": 170,
+      "transactions": 18,
+      "alerts": 0
+    },
+    {
+      "step": 171,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 173,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 177,
+      "transactions": 418,
+      "alerts": 0
+    },
+    {
+      "step": 178,
+      "transactions": 682,
+      "alerts": 0
+    },
+    {
+      "step": 179,
+      "transactions": 685,
+      "alerts": 0
+    },
+    {
+      "step": 180,
+      "transactions": 775,
+      "alerts": 0
+    },
+    {
+      "step": 181,
+      "transactions": 724,
+      "alerts": 1
+    },
+    {
+      "step": 182,
+      "transactions": 680,
+      "alerts": 1
+    },
+    {
+      "step": 183,
+      "transactions": 693,
+      "alerts": 1
+    },
+    {
+      "step": 184,
+      "transactions": 750,
+      "alerts": 1
+    },
+    {
+      "step": 185,
+      "transactions": 851,
+      "alerts": 0
+    },
+    {
+      "step": 186,
+      "transactions": 1002,
+      "alerts": 1
+    },
+    {
+      "step": 187,
+      "transactions": 1154,
+      "alerts": 0
+    },
+    {
+      "step": 188,
+      "transactions": 914,
+      "alerts": 1
+    },
+    {
+      "step": 189,
+      "transactions": 386,
+      "alerts": 1
+    },
+    {
+      "step": 190,
+      "transactions": 306,
+      "alerts": 0
+    },
+    {
+      "step": 191,
+      "transactions": 205,
+      "alerts": 0
+    },
+    {
+      "step": 192,
+      "transactions": 112,
+      "alerts": 2
+    },
+    {
+      "step": 193,
+      "transactions": 29,
+      "alerts": 0
+    },
+    {
+      "step": 194,
+      "transactions": 13,
+      "alerts": 1
+    },
+    {
+      "step": 195,
+      "transactions": 1,
+      "alerts": 0
+    },
+    {
+      "step": 200,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 201,
+      "transactions": 417,
+      "alerts": 0
+    },
+    {
+      "step": 202,
+      "transactions": 803,
+      "alerts": 0
+    },
+    {
+      "step": 203,
+      "transactions": 878,
+      "alerts": 0
+    },
+    {
+      "step": 204,
+      "transactions": 861,
+      "alerts": 0
+    },
+    {
+      "step": 205,
+      "transactions": 788,
+      "alerts": 1
+    },
+    {
+      "step": 206,
+      "transactions": 673,
+      "alerts": 1
+    },
+    {
+      "step": 207,
+      "transactions": 712,
+      "alerts": 0
+    },
+    {
+      "step": 208,
+      "transactions": 717,
+      "alerts": 1
+    },
+    {
+      "step": 209,
+      "transactions": 703,
+      "alerts": 0
+    },
+    {
+      "step": 210,
+      "transactions": 767,
+      "alerts": 0
+    },
+    {
+      "step": 211,
+      "transactions": 889,
+      "alerts": 0
+    },
+    {
+      "step": 212,
+      "transactions": 805,
+      "alerts": 2
+    },
+    {
+      "step": 213,
+      "transactions": 349,
+      "alerts": 1
+    },
+    {
+      "step": 214,
+      "transactions": 285,
+      "alerts": 0
+    },
+    {
+      "step": 215,
+      "transactions": 190,
+      "alerts": 0
+    },
+    {
+      "step": 216,
+      "transactions": 104,
+      "alerts": 0
+    },
+    {
+      "step": 217,
+      "transactions": 77,
+      "alerts": 0
+    },
+    {
+      "step": 225,
+      "transactions": 435,
+      "alerts": 0
+    },
+    {
+      "step": 226,
+      "transactions": 622,
+      "alerts": 0
+    },
+    {
+      "step": 227,
+      "transactions": 733,
+      "alerts": 0
+    },
+    {
+      "step": 228,
+      "transactions": 694,
+      "alerts": 1
+    },
+    {
+      "step": 229,
+      "transactions": 637,
+      "alerts": 0
+    },
+    {
+      "step": 230,
+      "transactions": 594,
+      "alerts": 0
+    },
+    {
+      "step": 231,
+      "transactions": 654,
+      "alerts": 0
+    },
+    {
+      "step": 232,
+      "transactions": 636,
+      "alerts": 0
+    },
+    {
+      "step": 233,
+      "transactions": 347,
+      "alerts": 1
+    },
+    {
+      "step": 234,
+      "transactions": 772,
+      "alerts": 1
+    },
+    {
+      "step": 235,
+      "transactions": 1162,
+      "alerts": 1
+    },
+    {
+      "step": 236,
+      "transactions": 902,
+      "alerts": 0
+    },
+    {
+      "step": 237,
+      "transactions": 346,
+      "alerts": 0
+    },
+    {
+      "step": 238,
+      "transactions": 250,
+      "alerts": 0
+    },
+    {
+      "step": 239,
+      "transactions": 204,
+      "alerts": 0
+    },
+    {
+      "step": 240,
+      "transactions": 117,
+      "alerts": 0
+    },
+    {
+      "step": 241,
+      "transactions": 45,
+      "alerts": 0
+    },
+    {
+      "step": 242,
+      "transactions": 13,
+      "alerts": 0
+    },
+    {
+      "step": 249,
+      "transactions": 525,
+      "alerts": 1
+    },
+    {
+      "step": 250,
+      "transactions": 781,
+      "alerts": 1
+    },
+    {
+      "step": 251,
+      "transactions": 841,
+      "alerts": 1
+    },
+    {
+      "step": 252,
+      "transactions": 841,
+      "alerts": 0
+    },
+    {
+      "step": 253,
+      "transactions": 802,
+      "alerts": 0
+    },
+    {
+      "step": 254,
+      "transactions": 668,
+      "alerts": 0
+    },
+    {
+      "step": 255,
+      "transactions": 693,
+      "alerts": 0
+    },
+    {
+      "step": 256,
+      "transactions": 709,
+      "alerts": 0
+    },
+    {
+      "step": 257,
+      "transactions": 683,
+      "alerts": 0
+    },
+    {
+      "step": 258,
+      "transactions": 636,
+      "alerts": 0
+    },
+    {
+      "step": 259,
+      "transactions": 1047,
+      "alerts": 0
+    },
+    {
+      "step": 260,
+      "transactions": 756,
+      "alerts": 0
+    },
+    {
+      "step": 261,
+      "transactions": 316,
+      "alerts": 0
+    },
+    {
+      "step": 262,
+      "transactions": 259,
+      "alerts": 1
+    },
+    {
+      "step": 263,
+      "transactions": 194,
+      "alerts": 0
+    },
+    {
+      "step": 264,
+      "transactions": 84,
+      "alerts": 0
+    },
+    {
+      "step": 265,
+      "transactions": 37,
+      "alerts": 0
+    },
+    {
+      "step": 266,
+      "transactions": 15,
+      "alerts": 1
+    },
+    {
+      "step": 267,
+      "transactions": 1,
+      "alerts": 0
+    },
+    {
+      "step": 271,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 273,
+      "transactions": 187,
+      "alerts": 1
+    },
+    {
+      "step": 274,
+      "transactions": 424,
+      "alerts": 1
+    },
+    {
+      "step": 275,
+      "transactions": 619,
+      "alerts": 0
+    },
+    {
+      "step": 276,
+      "transactions": 607,
+      "alerts": 0
+    },
+    {
+      "step": 277,
+      "transactions": 633,
+      "alerts": 0
+    },
+    {
+      "step": 278,
+      "transactions": 625,
+      "alerts": 0
+    },
+    {
+      "step": 279,
+      "transactions": 630,
+      "alerts": 1
+    },
+    {
+      "step": 280,
+      "transactions": 628,
+      "alerts": 1
+    },
+    {
+      "step": 281,
+      "transactions": 664,
+      "alerts": 2
+    },
+    {
+      "step": 282,
+      "transactions": 730,
+      "alerts": 1
+    },
+    {
+      "step": 283,
+      "transactions": 867,
+      "alerts": 0
+    },
+    {
+      "step": 284,
+      "transactions": 767,
+      "alerts": 0
+    },
+    {
+      "step": 285,
+      "transactions": 353,
+      "alerts": 0
+    },
+    {
+      "step": 286,
+      "transactions": 249,
+      "alerts": 0
+    },
+    {
+      "step": 287,
+      "transactions": 162,
+      "alerts": 0
+    },
+    {
+      "step": 288,
+      "transactions": 101,
+      "alerts": 1
+    },
+    {
+      "step": 289,
+      "transactions": 26,
+      "alerts": 0
+    },
+    {
+      "step": 290,
+      "transactions": 8,
+      "alerts": 0
+    },
+    {
+      "step": 294,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 295,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 296,
+      "transactions": 2,
+      "alerts": 2
+    },
+    {
+      "step": 297,
+      "transactions": 498,
+      "alerts": 0
+    },
+    {
+      "step": 298,
+      "transactions": 692,
+      "alerts": 0
+    },
+    {
+      "step": 299,
+      "transactions": 711,
+      "alerts": 0
+    },
+    {
+      "step": 300,
+      "transactions": 669,
+      "alerts": 0
+    },
+    {
+      "step": 301,
+      "transactions": 706,
+      "alerts": 0
+    },
+    {
+      "step": 302,
+      "transactions": 712,
+      "alerts": 0
+    },
+    {
+      "step": 303,
+      "transactions": 558,
+      "alerts": 0
+    },
+    {
+      "step": 304,
+      "transactions": 588,
+      "alerts": 0
+    },
+    {
+      "step": 305,
+      "transactions": 790,
+      "alerts": 0
+    },
+    {
+      "step": 306,
+      "transactions": 966,
+      "alerts": 0
+    },
+    {
+      "step": 307,
+      "transactions": 1086,
+      "alerts": 0
+    },
+    {
+      "step": 308,
+      "transactions": 903,
+      "alerts": 0
+    },
+    {
+      "step": 309,
+      "transactions": 333,
+      "alerts": 0
+    },
+    {
+      "step": 310,
+      "transactions": 256,
+      "alerts": 0
+    },
+    {
+      "step": 311,
+      "transactions": 241,
+      "alerts": 0
+    },
+    {
+      "step": 312,
+      "transactions": 94,
+      "alerts": 0
+    },
+    {
+      "step": 313,
+      "transactions": 38,
+      "alerts": 0
+    },
+    {
+      "step": 314,
+      "transactions": 9,
+      "alerts": 0
+    },
+    {
+      "step": 321,
+      "transactions": 409,
+      "alerts": 0
+    },
+    {
+      "step": 322,
+      "transactions": 635,
+      "alerts": 0
+    },
+    {
+      "step": 323,
+      "transactions": 743,
+      "alerts": 0
+    },
+    {
+      "step": 324,
+      "transactions": 747,
+      "alerts": 0
+    },
+    {
+      "step": 325,
+      "transactions": 665,
+      "alerts": 0
+    },
+    {
+      "step": 326,
+      "transactions": 613,
+      "alerts": 1
+    },
+    {
+      "step": 327,
+      "transactions": 625,
+      "alerts": 0
+    },
+    {
+      "step": 328,
+      "transactions": 634,
+      "alerts": 0
+    },
+    {
+      "step": 329,
+      "transactions": 784,
+      "alerts": 0
+    },
+    {
+      "step": 330,
+      "transactions": 848,
+      "alerts": 0
+    },
+    {
+      "step": 331,
+      "transactions": 969,
+      "alerts": 0
+    },
+    {
+      "step": 332,
+      "transactions": 819,
+      "alerts": 0
+    },
+    {
+      "step": 333,
+      "transactions": 330,
+      "alerts": 0
+    },
+    {
+      "step": 334,
+      "transactions": 274,
+      "alerts": 0
+    },
+    {
+      "step": 335,
+      "transactions": 244,
+      "alerts": 0
+    },
+    {
+      "step": 336,
+      "transactions": 83,
+      "alerts": 1
+    },
+    {
+      "step": 337,
+      "transactions": 7,
+      "alerts": 0
+    },
+    {
+      "step": 338,
+      "transactions": 11,
+      "alerts": 0
+    },
+    {
+      "step": 342,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 343,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 344,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 345,
+      "transactions": 306,
+      "alerts": 0
+    },
+    {
+      "step": 346,
+      "transactions": 618,
+      "alerts": 0
+    },
+    {
+      "step": 347,
+      "transactions": 759,
+      "alerts": 0
+    },
+    {
+      "step": 348,
+      "transactions": 721,
+      "alerts": 0
+    },
+    {
+      "step": 349,
+      "transactions": 709,
+      "alerts": 0
+    },
+    {
+      "step": 350,
+      "transactions": 652,
+      "alerts": 1
+    },
+    {
+      "step": 351,
+      "transactions": 590,
+      "alerts": 1
+    },
+    {
+      "step": 352,
+      "transactions": 656,
+      "alerts": 0
+    },
+    {
+      "step": 353,
+      "transactions": 727,
+      "alerts": 1
+    },
+    {
+      "step": 354,
+      "transactions": 940,
+      "alerts": 1
+    },
+    {
+      "step": 355,
+      "transactions": 1048,
+      "alerts": 0
+    },
+    {
+      "step": 356,
+      "transactions": 755,
+      "alerts": 2
+    },
+    {
+      "step": 357,
+      "transactions": 376,
+      "alerts": 2
+    },
+    {
+      "step": 358,
+      "transactions": 288,
+      "alerts": 0
+    },
+    {
+      "step": 359,
+      "transactions": 177,
+      "alerts": 1
+    },
+    {
+      "step": 360,
+      "transactions": 79,
+      "alerts": 0
+    },
+    {
+      "step": 361,
+      "transactions": 39,
+      "alerts": 0
+    },
+    {
+      "step": 362,
+      "transactions": 8,
+      "alerts": 1
+    },
+    {
+      "step": 369,
+      "transactions": 339,
+      "alerts": 0
+    },
+    {
+      "step": 370,
+      "transactions": 583,
+      "alerts": 0
+    },
+    {
+      "step": 371,
+      "transactions": 665,
+      "alerts": 0
+    },
+    {
+      "step": 372,
+      "transactions": 720,
+      "alerts": 0
+    },
+    {
+      "step": 373,
+      "transactions": 739,
+      "alerts": 0
+    },
+    {
+      "step": 374,
+      "transactions": 672,
+      "alerts": 0
+    },
+    {
+      "step": 375,
+      "transactions": 642,
+      "alerts": 0
+    },
+    {
+      "step": 376,
+      "transactions": 459,
+      "alerts": 0
+    },
+    {
+      "step": 377,
+      "transactions": 421,
+      "alerts": 0
+    },
+    {
+      "step": 378,
+      "transactions": 914,
+      "alerts": 0
+    },
+    {
+      "step": 379,
+      "transactions": 971,
+      "alerts": 0
+    },
+    {
+      "step": 380,
+      "transactions": 910,
+      "alerts": 1
+    },
+    {
+      "step": 381,
+      "transactions": 371,
+      "alerts": 0
+    },
+    {
+      "step": 382,
+      "transactions": 284,
+      "alerts": 0
+    },
+    {
+      "step": 383,
+      "transactions": 177,
+      "alerts": 0
+    },
+    {
+      "step": 384,
+      "transactions": 91,
+      "alerts": 0
+    },
+    {
+      "step": 385,
+      "transactions": 40,
+      "alerts": 0
+    },
+    {
+      "step": 386,
+      "transactions": 19,
+      "alerts": 2
+    },
+    {
+      "step": 387,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 389,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 390,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 393,
+      "transactions": 444,
+      "alerts": 0
+    },
+    {
+      "step": 394,
+      "transactions": 653,
+      "alerts": 0
+    },
+    {
+      "step": 395,
+      "transactions": 566,
+      "alerts": 0
+    },
+    {
+      "step": 396,
+      "transactions": 848,
+      "alerts": 0
+    },
+    {
+      "step": 397,
+      "transactions": 689,
+      "alerts": 0
+    },
+    {
+      "step": 398,
+      "transactions": 610,
+      "alerts": 0
+    },
+    {
+      "step": 399,
+      "transactions": 729,
+      "alerts": 2
+    },
+    {
+      "step": 400,
+      "transactions": 703,
+      "alerts": 1
+    },
+    {
+      "step": 401,
+      "transactions": 777,
+      "alerts": 2
+    },
+    {
+      "step": 402,
+      "transactions": 924,
+      "alerts": 1
+    },
+    {
+      "step": 403,
+      "transactions": 1064,
+      "alerts": 0
+    },
+    {
+      "step": 404,
+      "transactions": 895,
+      "alerts": 0
+    },
+    {
+      "step": 405,
+      "transactions": 373,
+      "alerts": 0
+    },
+    {
+      "step": 406,
+      "transactions": 267,
+      "alerts": 0
+    },
+    {
+      "step": 407,
+      "transactions": 166,
+      "alerts": 0
+    },
+    {
+      "step": 408,
+      "transactions": 219,
+      "alerts": 0
+    },
+    {
+      "step": 409,
+      "transactions": 10,
+      "alerts": 1
+    },
+    {
+      "step": 411,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 413,
+      "transactions": 5,
+      "alerts": 0
+    },
+    {
+      "step": 416,
+      "transactions": 62,
+      "alerts": 0
+    },
+    {
+      "step": 417,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 419,
+      "transactions": 38,
+      "alerts": 1
+    },
+    {
+      "step": 420,
+      "transactions": 54,
+      "alerts": 0
+    },
+    {
+      "step": 422,
+      "transactions": 26,
+      "alerts": 0
+    },
+    {
+      "step": 423,
+      "transactions": 17,
+      "alerts": 1
+    },
+    {
+      "step": 426,
+      "transactions": 113,
+      "alerts": 0
+    },
+    {
+      "step": 428,
+      "transactions": 63,
+      "alerts": 0
+    },
+    {
+      "step": 429,
+      "transactions": 50,
+      "alerts": 1
+    },
+    {
+      "step": 430,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 431,
+      "transactions": 45,
+      "alerts": 0
+    },
+    {
+      "step": 436,
+      "transactions": 6,
+      "alerts": 0
+    },
+    {
+      "step": 438,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 439,
+      "transactions": 23,
+      "alerts": 0
+    },
+    {
+      "step": 440,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 442,
+      "transactions": 26,
+      "alerts": 1
+    },
+    {
+      "step": 444,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 445,
+      "transactions": 1,
+      "alerts": 0
+    },
+    {
+      "step": 446,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 447,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 448,
+      "transactions": 57,
+      "alerts": 0
+    },
+    {
+      "step": 449,
+      "transactions": 27,
+      "alerts": 0
+    },
+    {
+      "step": 451,
+      "transactions": 85,
+      "alerts": 0
+    },
+    {
+      "step": 452,
+      "transactions": 7,
+      "alerts": 0
+    },
+    {
+      "step": 453,
+      "transactions": 1,
+      "alerts": 0
+    },
+    {
+      "step": 454,
+      "transactions": 1,
+      "alerts": 0
+    },
+    {
+      "step": 455,
+      "transactions": 23,
+      "alerts": 0
+    },
+    {
+      "step": 457,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 458,
+      "transactions": 13,
+      "alerts": 0
+    },
+    {
+      "step": 461,
+      "transactions": 3,
+      "alerts": 0
+    },
+    {
+      "step": 462,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 466,
+      "transactions": 21,
+      "alerts": 0
+    },
+    {
+      "step": 469,
+      "transactions": 130,
+      "alerts": 0
+    },
+    {
+      "step": 470,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 471,
+      "transactions": 46,
+      "alerts": 0
+    },
+    {
+      "step": 472,
+      "transactions": 2,
+      "alerts": 0
+    },
+    {
+      "step": 474,
+      "transactions": 77,
+      "alerts": 0
+    },
+    {
+      "step": 476,
+      "transactions": 89,
+      "alerts": 0
+    },
+    {
+      "step": 477,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 478,
+      "transactions": 41,
+      "alerts": 0
+    },
+    {
+      "step": 479,
+      "transactions": 19,
+      "alerts": 0
+    },
+    {
+      "step": 481,
+      "transactions": 2,
+      "alerts": 2
+    },
+    {
+      "step": 483,
+      "transactions": 5,
+      "alerts": 0
+    },
+    {
+      "step": 487,
+      "transactions": 20,
+      "alerts": 0
+    },
+    {
+      "step": 489,
+      "transactions": 2,
+      "alerts": 2
+    },
+    {
+      "step": 490,
+      "transactions": 89,
+      "alerts": 1
+    },
+    {
+      "step": 492,
+      "transactions": 108,
+      "alerts": 0
+    },
+    {
+      "step": 493,
+      "transactions": 42,
+      "alerts": 1
+    },
+    {
+      "step": 495,
+      "transactions": 71,
+      "alerts": 1
+    },
+    {
+      "step": 496,
+      "transactions": 30,
+      "alerts": 1
+    },
+    {
+      "step": 500,
+      "transactions": 158,
+      "alerts": 0
+    },
+    {
+      "step": 502,
+      "transactions": 16,
+      "alerts": 1
+    },
+    {
+      "step": 503,
+      "transactions": 54,
+      "alerts": 0
+    },
+    {
+      "step": 505,
+      "transactions": 23,
+      "alerts": 0
+    },
+    {
+      "step": 509,
+      "transactions": 13,
+      "alerts": 0
+    },
+    {
+      "step": 510,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 511,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 514,
+      "transactions": 189,
+      "alerts": 0
+    },
+    {
+      "step": 515,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 517,
+      "transactions": 36,
+      "alerts": 0
+    },
+    {
+      "step": 518,
+      "transactions": 77,
+      "alerts": 0
+    },
+    {
+      "step": 520,
+      "transactions": 76,
+      "alerts": 0
+    },
+    {
+      "step": 521,
+      "transactions": 2,
+      "alerts": 2
+    },
+    {
+      "step": 522,
+      "transactions": 452,
+      "alerts": 1
+    },
+    {
+      "step": 523,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 524,
+      "transactions": 67,
+      "alerts": 0
+    },
+    {
+      "step": 525,
+      "transactions": 186,
+      "alerts": 0
+    },
+    {
+      "step": 526,
+      "transactions": 56,
+      "alerts": 0
+    },
+    {
+      "step": 527,
+      "transactions": 54,
+      "alerts": 1
+    },
+    {
+      "step": 528,
+      "transactions": 19,
+      "alerts": 0
+    },
+    {
+      "step": 530,
+      "transactions": 9,
+      "alerts": 0
+    },
+    {
+      "step": 531,
+      "transactions": 3,
+      "alerts": 1
+    },
+    {
+      "step": 532,
+      "transactions": 3,
+      "alerts": 0
+    },
+    {
+      "step": 534,
+      "transactions": 17,
+      "alerts": 0
+    },
+    {
+      "step": 536,
+      "transactions": 2,
+      "alerts": 2
+    },
+    {
+      "step": 538,
+      "transactions": 78,
+      "alerts": 1
+    },
+    {
+      "step": 540,
+      "transactions": 101,
+      "alerts": 0
+    },
+    {
+      "step": 541,
+      "transactions": 2,
+      "alerts": 2
+    },
+    {
+      "step": 542,
+      "transactions": 100,
+      "alerts": 0
+    },
+    {
+      "step": 544,
+      "transactions": 228,
+      "alerts": 0
+    },
+    {
+      "step": 545,
+      "transactions": 89,
+      "alerts": 0
+    },
+    {
+      "step": 546,
+      "transactions": 168,
+      "alerts": 1
+    },
+    {
+      "step": 547,
+      "transactions": 54,
+      "alerts": 0
+    },
+    {
+      "step": 548,
+      "transactions": 124,
+      "alerts": 0
+    },
+    {
+      "step": 549,
+      "transactions": 10,
+      "alerts": 0
+    },
+    {
+      "step": 550,
+      "transactions": 107,
+      "alerts": 0
+    },
+    {
+      "step": 551,
+      "transactions": 16,
+      "alerts": 1
+    },
+    {
+      "step": 552,
+      "transactions": 40,
+      "alerts": 1
+    },
+    {
+      "step": 554,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 555,
+      "transactions": 2,
+      "alerts": 0
+    },
+    {
+      "step": 557,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 558,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 563,
+      "transactions": 78,
+      "alerts": 1
+    },
+    {
+      "step": 564,
+      "transactions": 83,
+      "alerts": 0
+    },
+    {
+      "step": 565,
+      "transactions": 126,
+      "alerts": 1
+    },
+    {
+      "step": 566,
+      "transactions": 28,
+      "alerts": 0
+    },
+    {
+      "step": 567,
+      "transactions": 96,
+      "alerts": 1
+    },
+    {
+      "step": 568,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 569,
+      "transactions": 24,
+      "alerts": 1
+    },
+    {
+      "step": 570,
+      "transactions": 40,
+      "alerts": 0
+    },
+    {
+      "step": 571,
+      "transactions": 95,
+      "alerts": 2
+    },
+    {
+      "step": 572,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 573,
+      "transactions": 75,
+      "alerts": 0
+    },
+    {
+      "step": 574,
+      "transactions": 66,
+      "alerts": 0
+    },
+    {
+      "step": 576,
+      "transactions": 20,
+      "alerts": 0
+    },
+    {
+      "step": 577,
+      "transactions": 8,
+      "alerts": 0
+    },
+    {
+      "step": 578,
+      "transactions": 6,
+      "alerts": 1
+    },
+    {
+      "step": 582,
+      "transactions": 19,
+      "alerts": 0
+    },
+    {
+      "step": 583,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 584,
+      "transactions": 10,
+      "alerts": 1
+    },
+    {
+      "step": 585,
+      "transactions": 55,
+      "alerts": 0
+    },
+    {
+      "step": 586,
+      "transactions": 29,
+      "alerts": 1
+    },
+    {
+      "step": 587,
+      "transactions": 60,
+      "alerts": 0
+    },
+    {
+      "step": 588,
+      "transactions": 107,
+      "alerts": 1
+    },
+    {
+      "step": 589,
+      "transactions": 133,
+      "alerts": 0
+    },
+    {
+      "step": 590,
+      "transactions": 151,
+      "alerts": 0
+    },
+    {
+      "step": 591,
+      "transactions": 1,
+      "alerts": 0
+    },
+    {
+      "step": 592,
+      "transactions": 143,
+      "alerts": 0
+    },
+    {
+      "step": 594,
+      "transactions": 137,
+      "alerts": 0
+    },
+    {
+      "step": 595,
+      "transactions": 115,
+      "alerts": 0
+    },
+    {
+      "step": 596,
+      "transactions": 213,
+      "alerts": 1
+    },
+    {
+      "step": 597,
+      "transactions": 54,
+      "alerts": 1
+    },
+    {
+      "step": 598,
+      "transactions": 19,
+      "alerts": 0
+    },
+    {
+      "step": 599,
+      "transactions": 45,
+      "alerts": 0
+    },
+    {
+      "step": 601,
+      "transactions": 23,
+      "alerts": 0
+    },
+    {
+      "step": 606,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 608,
+      "transactions": 21,
+      "alerts": 0
+    },
+    {
+      "step": 609,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 610,
+      "transactions": 29,
+      "alerts": 0
+    },
+    {
+      "step": 612,
+      "transactions": 54,
+      "alerts": 0
+    },
+    {
+      "step": 613,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 614,
+      "transactions": 24,
+      "alerts": 0
+    },
+    {
+      "step": 617,
+      "transactions": 53,
+      "alerts": 0
+    },
+    {
+      "step": 619,
+      "transactions": 73,
+      "alerts": 0
+    },
+    {
+      "step": 621,
+      "transactions": 26,
+      "alerts": 1
+    },
+    {
+      "step": 625,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 630,
+      "transactions": 2,
+      "alerts": 0
+    },
+    {
+      "step": 633,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 637,
+      "transactions": 80,
+      "alerts": 1
+    },
+    {
+      "step": 638,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 640,
+      "transactions": 37,
+      "alerts": 0
+    },
+    {
+      "step": 642,
+      "transactions": 27,
+      "alerts": 1
+    },
+    {
+      "step": 644,
+      "transactions": 51,
+      "alerts": 1
+    },
+    {
+      "step": 645,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 649,
+      "transactions": 9,
+      "alerts": 0
+    },
+    {
+      "step": 651,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 653,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 656,
+      "transactions": 43,
+      "alerts": 0
+    },
+    {
+      "step": 658,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 659,
+      "transactions": 63,
+      "alerts": 0
+    },
+    {
+      "step": 660,
+      "transactions": 1,
+      "alerts": 0
+    },
+    {
+      "step": 661,
+      "transactions": 100,
+      "alerts": 0
+    },
+    {
+      "step": 663,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 664,
+      "transactions": 28,
+      "alerts": 2
+    },
+    {
+      "step": 665,
+      "transactions": 2,
+      "alerts": 2
+    },
+    {
+      "step": 667,
+      "transactions": 38,
+      "alerts": 0
+    },
+    {
+      "step": 669,
+      "transactions": 6,
+      "alerts": 0
+    },
+    {
+      "step": 670,
+      "transactions": 49,
+      "alerts": 0
+    },
+    {
+      "step": 671,
+      "transactions": 1,
+      "alerts": 0
+    },
+    {
+      "step": 672,
+      "transactions": 8,
+      "alerts": 0
+    },
+    {
+      "step": 673,
+      "transactions": 14,
+      "alerts": 1
+    },
+    {
+      "step": 674,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 675,
+      "transactions": 2,
+      "alerts": 1
+    },
+    {
+      "step": 678,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 681,
+      "transactions": 124,
+      "alerts": 0
+    },
+    {
+      "step": 683,
+      "transactions": 61,
+      "alerts": 0
+    },
+    {
+      "step": 684,
+      "transactions": 109,
+      "alerts": 0
+    },
+    {
+      "step": 685,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 686,
+      "transactions": 107,
+      "alerts": 1
+    },
+    {
+      "step": 687,
+      "transactions": 184,
+      "alerts": 0
+    },
+    {
+      "step": 688,
+      "transactions": 216,
+      "alerts": 0
+    },
+    {
+      "step": 690,
+      "transactions": 133,
+      "alerts": 0
+    },
+    {
+      "step": 691,
+      "transactions": 110,
+      "alerts": 0
+    },
+    {
+      "step": 692,
+      "transactions": 160,
+      "alerts": 2
+    },
+    {
+      "step": 694,
+      "transactions": 54,
+      "alerts": 0
+    },
+    {
+      "step": 695,
+      "transactions": 63,
+      "alerts": 0
+    },
+    {
+      "step": 698,
+      "transactions": 2,
+      "alerts": 1
+    },
+    {
+      "step": 699,
+      "transactions": 3,
+      "alerts": 2
+    },
+    {
+      "step": 705,
+      "transactions": 43,
+      "alerts": 0
+    },
+    {
+      "step": 707,
+      "transactions": 8,
+      "alerts": 0
+    },
+    {
+      "step": 708,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 709,
+      "transactions": 61,
+      "alerts": 0
+    },
+    {
+      "step": 710,
+      "transactions": 39,
+      "alerts": 0
+    },
+    {
+      "step": 712,
+      "transactions": 1,
+      "alerts": 0
+    },
+    {
+      "step": 714,
+      "transactions": 11,
+      "alerts": 0
+    },
+    {
+      "step": 715,
+      "transactions": 41,
+      "alerts": 0
+    },
+    {
+      "step": 716,
+      "transactions": 1,
+      "alerts": 0
+    },
+    {
+      "step": 717,
+      "transactions": 15,
+      "alerts": 0
+    },
+    {
+      "step": 718,
+      "transactions": 25,
+      "alerts": 1
+    },
+    {
+      "step": 724,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 725,
+      "transactions": 2,
+      "alerts": 2
+    },
+    {
+      "step": 734,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 738,
+      "transactions": 1,
+      "alerts": 1
+    },
+    {
+      "step": 741,
+      "transactions": 1,
+      "alerts": 0
+    }
+  ],
+  "by_type": [
+    {
+      "type": "CASH_IN",
+      "transactions": 32996,
+      "alerts": 0
+    },
+    {
+      "type": "CASH_OUT",
+      "transactions": 52775,
+      "alerts": 105
+    },
+    {
+      "type": "DEBIT",
+      "transactions": 915,
+      "alerts": 0
+    },
+    {
+      "type": "PAYMENT",
+      "transactions": 50763,
+      "alerts": 0
+    },
+    {
+      "type": "TRANSFER",
+      "transactions": 12551,
+      "alerts": 101
+    }
+  ],
+  "recent_alerts": [
+    {
+      "id": "0b6d52073b3c208b51c82ba7539957f0b135a584afd454eba1e1a4a5b18a62c4",
+      "step": 738,
+      "type": "CASH_OUT",
+      "amount": 814689.88,
+      "score": 0.8566596346556649
+    },
+    {
+      "id": "89d85778d782e1f756999958867acd4be369b3e6b94e011970a40ca97919cb8d",
+      "step": 734,
+      "type": "TRANSFER",
+      "amount": 2079746.13,
+      "score": 0.8463579671946421
+    },
+    {
+      "id": "b50c35c92ce530c32f451f20080ef6beabdec638da270169fef67930eac230e0",
+      "step": 725,
+      "type": "CASH_OUT",
+      "amount": 873322.61,
+      "score": 0.9540498765810979
+    },
+    {
+      "id": "d76ace876a782034b6d11d8ac705f0a607447741f7bfbf06e136ca6eec543455",
+      "step": 725,
+      "type": "CASH_OUT",
+      "amount": 123259.24,
+      "score": 0.8954204700649768
+    },
+    {
+      "id": "50ce8f156069bd39416a7faca507139cee312d8a3999407230c43ba608ed630b",
+      "step": 724,
+      "type": "CASH_OUT",
+      "amount": 501425.84,
+      "score": 0.9084661734175935
+    },
+    {
+      "id": "46fa886ed2758044be3917f24205fa7dcea6f41e5277e572dd18856f748ea68e",
+      "step": 718,
+      "type": "CASH_OUT",
+      "amount": 9749042.95,
+      "score": 0.9774466924060299
+    },
+    {
+      "id": "0da70a487184df56624a0284514271d0f2aea6ce3b0d9805637615e4aa10ea8c",
+      "step": 708,
+      "type": "TRANSFER",
+      "amount": 1735525.5,
+      "score": 0.9336493866932948
+    },
+    {
+      "id": "28f2a7406492c15502ce2de95b88399b797c8cfe25cbd11c469554a18733472d",
+      "step": 699,
+      "type": "TRANSFER",
+      "amount": 84480.05,
+      "score": 0.915639191484622
+    },
+    {
+      "id": "1126102ea3d140e494a963efa468b1a1e264ff5cae21f2256d6f1ca45788c444",
+      "step": 699,
+      "type": "CASH_OUT",
+      "amount": 84480.05,
+      "score": 0.8673627014413797
+    },
+    {
+      "id": "2e02f2adffe7f19d04b47c821c940ef6322d0234f50541474f5318fad1b49f70",
+      "step": 698,
+      "type": "CASH_OUT",
+      "amount": 748726.81,
+      "score": 0.8623026183892201
+    },
+    {
+      "id": "2c484159c5c1226c8e1d837ab0d5330b9730ba2ab9dfb1ab5cc3841e649ffc06",
+      "step": 692,
+      "type": "TRANSFER",
+      "amount": 6856104.02,
+      "score": 0.9032763219324588
+    },
+    {
+      "id": "15210d46b3b2ace93a250639c7d33ab19249fd51e5262ca816d04ec7db501feb",
+      "step": 692,
+      "type": "CASH_OUT",
+      "amount": 46072.33,
+      "score": 0.8002403502312236
+    },
+    {
+      "id": "7bdf521f9908eba9080ebc4f16365b432ee7abb92f3a708e1bad4d2333935719",
+      "step": 686,
+      "type": "CASH_OUT",
+      "amount": 1637875.33,
+      "score": 0.9582380818410137
+    },
+    {
+      "id": "14e7bb2ac208e9ee0bc91e68c69a2e15f2ef4e97cbf2dede938d9382a4762436",
+      "step": 685,
+      "type": "TRANSFER",
+      "amount": 6295010.28,
+      "score": 0.898245922377594
+    },
+    {
+      "id": "c7eb3947e7cc7fd794a0d8e3466eff470bbcaf6cdaeec638e341b31b99a043d9",
+      "step": 678,
+      "type": "TRANSFER",
+      "amount": 1536733.52,
+      "score": 0.980326024483908
+    },
+    {
+      "id": "d7401f10ec418141e1c1efcc315acd22cfee4b13c5017fcf365b414a43c066b2",
+      "step": 675,
+      "type": "TRANSFER",
+      "amount": 43440.97,
+      "score": 0.9565356821508431
+    },
+    {
+      "id": "55c28d7a664f19769acd301901e469d2c28057ac5b7bf53b546ca499feeba70f",
+      "step": 674,
+      "type": "TRANSFER",
+      "amount": 64083.54,
+      "score": 0.915639191484622
+    },
+    {
+      "id": "aebd1c35b415724ce5e5afa61282f243b52775886ffb2db0898380b1fb26c188",
+      "step": 673,
+      "type": "TRANSFER",
+      "amount": 329055.47,
+      "score": 0.9692557622199014
+    },
+    {
+      "id": "030c9ce379eec8267a3a30729f417f8c693c77bc7b6078acaba5533b70a02ab3",
+      "step": 665,
+      "type": "TRANSFER",
+      "amount": 454483.23,
+      "score": 0.9692520681961817
+    },
+    {
+      "id": "c1dd443bd28f05b5a50040bc98283423f1cd6dc10a76c6edb3bcc23ae5cc9bfa",
+      "step": 665,
+      "type": "TRANSFER",
+      "amount": 290491.12,
+      "score": 0.9570995313650323
+    },
+    {
+      "id": "3e32b2070bab5b1e180129465c2451cbc0419d273df20d8fa404cebe6a532b5d",
+      "step": 664,
+      "type": "TRANSFER",
+      "amount": 62184.44,
+      "score": 0.9156383184108563
+    },
+    {
+      "id": "5c66bb43332f779c2bd249319aa66c9f1a54d69943ffec8db0aeb5fbe8db5744",
+      "step": 664,
+      "type": "CASH_OUT",
+      "amount": 639991.03,
+      "score": 0.8104035993071577
+    },
+    {
+      "id": "b3021ecf54d72bbf2f70c9168be49ffa8302803e3eb8dbc31dbae19e01265e5e",
+      "step": 663,
+      "type": "TRANSFER",
+      "amount": 803441.31,
+      "score": 0.8401044442423252
+    },
+    {
+      "id": "c9b4d73bede5a5b44c9bb3b23eac669c7a31dfe8d0fc4333e12696238458172f",
+      "step": 658,
+      "type": "CASH_OUT",
+      "amount": 54583.71,
+      "score": 0.7794556865400436
+    },
+    {
+      "id": "3733421bfa0b5ad25f3ef54bf6268cbcbe3f002b83ecd9ad41c59cdcf2eb15a7",
+      "step": 653,
+      "type": "TRANSFER",
+      "amount": 119.65,
+      "score": 0.7266938867371175
+    },
+    {
+      "id": "f9cf88e133bd2896f90a44007f6a9bb5c8787a9782707d13f2ae81eb05b71ef1",
+      "step": 651,
+      "type": "CASH_OUT",
+      "amount": 65494.78,
+      "score": 0.8673627014413797
+    },
+    {
+      "id": "1c395d21cdfd7803f67d864ce90a66d0452c923cc80fa56bc09fd92021ac2ff8",
+      "step": 645,
+      "type": "TRANSFER",
+      "amount": 1576874.04,
+      "score": 0.9386797862481596
+    },
+    {
+      "id": "71f04e9ea1f398fb395c28870a12dccff63d1c623f2e56987611a8b0baf77b03",
+      "step": 644,
+      "type": "CASH_OUT",
+      "amount": 228751.77,
+      "score": 0.8002403502312236
+    },
+    {
+      "id": "d27d0a278de779008ab5324a8ef288d38db94deedc48caed39bcdd0102b8cfa1",
+      "step": 642,
+      "type": "TRANSFER",
+      "amount": 20281.44,
+      "score": 0.8324073789580019
+    },
+    {
+      "id": "0d3e84d2fbcd0161cc97c3234c33010e905d5c6f78b3910060fd3f9e990e8625",
+      "step": 638,
+      "type": "TRANSFER",
+      "amount": 249017.98,
+      "score": 0.8995936601606709
+    },
+    {
+      "id": "6a6928f77dede0ee6c7a6fe1011f271037ab0746faec4ef24a945a855a288bea",
+      "step": 637,
+      "type": "CASH_OUT",
+      "amount": 3845765.36,
+      "score": 0.8430312745289911
+    },
+    {
+      "id": "5c1cd49080da7968309969cb6da84eaea3ddfa4045621cd9265f4deece4bbd9c",
+      "step": 633,
+      "type": "TRANSFER",
+      "amount": 405400.26,
+      "score": 0.9276914894337138
+    },
+    {
+      "id": "6ae9384ba85b6afac4123bb17a29e6f573355d5a87438b8a19b3c804ce20387d",
+      "step": 625,
+      "type": "CASH_OUT",
+      "amount": 367631.15,
+      "score": 0.902800362152894
+    },
+    {
+      "id": "f27ec7029f492294570da54ed36fa4419af8fd1fc48b935e70e85767a23315ad",
+      "step": 621,
+      "type": "CASH_OUT",
+      "amount": 425861.93,
+      "score": 0.902800362152894
+    },
+    {
+      "id": "f8c81e33748a1261f3feaa27cee38acf4c912af82de6f9d6791d36c79c264e75",
+      "step": 613,
+      "type": "CASH_OUT",
+      "amount": 51589.87,
+      "score": 0.757198159365318
+    },
+    {
+      "id": "bc16e8102d0c493e85be6d543c54cedd4ffccbeaea40fa469419511680d20401",
+      "step": 609,
+      "type": "CASH_OUT",
+      "amount": 564263.94,
+      "score": 0.8200676428468808
+    },
+    {
+      "id": "b821f457bdea65cfc92b0eabaf9412ff47ebdc8dcec2d695cdbe1eac416ece66",
+      "step": 606,
+      "type": "CASH_OUT",
+      "amount": 6575903.12,
+      "score": 0.9831125036707293
+    },
+    {
+      "id": "0bf476fa06c8c30933998e8419c84af41728e7ba6247a4091e00924f10f0c5cc",
+      "step": 597,
+      "type": "TRANSFER",
+      "amount": 517183.38,
+      "score": 0.9692520681961817
+    },
+    {
+      "id": "93fa7fb58da2a1ce06b825fa7de5b1bca3c25c3ca5e388d43a1dfea335629b42",
+      "step": 596,
+      "type": "TRANSFER",
+      "amount": 434401.5,
+      "score": 0.9692520681961817
+    },
+    {
+      "id": "7ab855dccc3292b0f9da4b8fc4b4722f27cab9527e9f548c20f592d7528afc65",
+      "step": 588,
+      "type": "TRANSFER",
+      "amount": 13421.28,
+      "score": 0.7887626086302479
+    },
+    {
+      "id": "f2f3ad5e7838a56d8a2953cc214e29447187213b3c20a726985d0249995d2fb2",
+      "step": 586,
+      "type": "CASH_OUT",
+      "amount": 10000000.0,
+      "score": 0.9014923187127053
+    },
+    {
+      "id": "f5b19a8aa48287b674ec8c25bbb15b112b5670405dd11bbfd8f0f16f2f86fcfc",
+      "step": 584,
+      "type": "CASH_OUT",
+      "amount": 777448.03,
+      "score": 0.8622722535758706
+    },
+    {
+      "id": "519bd2d2f1baf810f4318ae8fce61c949a2b2325f470fae3d044ffab858afd2c",
+      "step": 583,
+      "type": "TRANSFER",
+      "amount": 135100.36,
+      "score": 0.9634898180846744
+    },
+    {
+      "id": "87d8ac26c9d570ec35e24bd5f4422302bfeb1fff3aa5abdaca8c0f25e3c87eff",
+      "step": 578,
+      "type": "TRANSFER",
+      "amount": 60633.76,
+      "score": 0.915639191484622
+    },
+    {
+      "id": "dfad0fb3a2753bbed4c83313c6f661a6f08b922488e1ea208227ad3a8fdf586b",
+      "step": 572,
+      "type": "TRANSFER",
+      "amount": 210952.24,
+      "score": 0.9571770004705624
+    },
+    {
+      "id": "1a7e8a2d2e785f9f6cd08ce8f887ab0934e4f214df1f857752cc417f43ca4536",
+      "step": 571,
+      "type": "TRANSFER",
+      "amount": 1889351.63,
+      "score": 0.9338024309136103
+    },
+    {
+      "id": "0833c06c29aed0ff88c18d1bdbcae13113d484f323e6cee8a33d4021ec6d612c",
+      "step": 571,
+      "type": "CASH_OUT",
+      "amount": 406864.17,
+      "score": 0.8593751906401277
+    },
+    {
+      "id": "ff30f77c72efeab0044fc661c7d53d460049487cd39b33dd4aa8ac52d829ca1c",
+      "step": 569,
+      "type": "TRANSFER",
+      "amount": 577301.73,
+      "score": 0.8969744959143636
+    },
+    {
+      "id": "34251e5de277d29cf29409124b0570cff6215ed78235f316c7c0cd96ab4709e9",
+      "step": 568,
+      "type": "CASH_OUT",
+      "amount": 30790.13,
+      "score": 0.794658000990388
+    },
+    {
+      "id": "df418749f6434921cd1d86a07b2abeb16fb34d9e61df143ee5f33042e73373c5",
+      "step": 567,
+      "type": "TRANSFER",
+      "amount": 1893451.73,
+      "score": 0.8921123757124314
+    },
+    {
+      "id": "0622400398e154e8708b03114bf4d28a549a8b79726104a5d103615f144dbdc9",
+      "step": 565,
+      "type": "TRANSFER",
+      "amount": 112958.85,
+      "score": 0.8352523994609463
+    },
+    {
+      "id": "ca16a2de3ff5377a87134796bd57116da6cb951d93af9d0e830d952038786997",
+      "step": 563,
+      "type": "TRANSFER",
+      "amount": 3200818.85,
+      "score": 0.9389712685846723
+    },
+    {
+      "id": "ef99f7dbd7fd4b01975c3f9a9ecce33a1d3546abe315712e99fb2a9b51792a94",
+      "step": 558,
+      "type": "CASH_OUT",
+      "amount": 4529.65,
+      "score": 0.8123388444970238
+    },
+    {
+      "id": "a200de871756ae60515deb74a762c0a9facd68bc164858d63dac49cc4fbd2760",
+      "step": 557,
+      "type": "CASH_OUT",
+      "amount": 188844.13,
+      "score": 0.8954204700649768
+    },
+    {
+      "id": "c2c38da3ed82b2e400dbbeaadaace0874168fef3f7146e090be2d7f0918bfb0d",
+      "step": 554,
+      "type": "TRANSFER",
+      "amount": 2689.43,
+      "score": 0.8035121312078598
+    },
+    {
+      "id": "5eb120885aa3fb6416ddeb1c644dd506c6cf2021772fd71920d8bc31669c03c3",
+      "step": 552,
+      "type": "CASH_OUT",
+      "amount": 492003.04,
+      "score": 0.902800362152894
+    },
+    {
+      "id": "589924a6e8610ef2ef2b06463a8a0e4ff18c7c16c90961fbc06097d348e0a09b",
+      "step": 551,
+      "type": "CASH_OUT",
+      "amount": 759257.55,
+      "score": 0.8566340691382309
+    },
+    {
+      "id": "3fb8965feb1a34a9706af0af64d675eebe7b47b791674623648ca50c23259ee3",
+      "step": 546,
+      "type": "CASH_OUT",
+      "amount": 61477.95,
+      "score": 0.7865948916734931
+    },
+    {
+      "id": "73eef4053963886c6e75e788cdf7b033065a58b91045700ce04d372df071c535",
+      "step": 541,
+      "type": "TRANSFER",
+      "amount": 5512595.16,
+      "score": 0.9763078922210399
+    },
+    {
+      "id": "5363a39e0546761f6d48365c76caf0d7eec6bb3475edf73e3e55215863d1e461",
+      "step": 541,
+      "type": "CASH_OUT",
+      "amount": 107320.81,
+      "score": 0.757198159365318
+    },
+    {
+      "id": "cfb5a41113e6f5ea6d70c4a0be1119bb55ee896567ad1a031880049d513f4435",
+      "step": 538,
+      "type": "TRANSFER",
+      "amount": 1253358.42,
+      "score": 0.8096256985835959
+    },
+    {
+      "id": "3dfecb303dcab9335ad999211095006e91d0de83396b282fba6b0bbb5a593678",
+      "step": 536,
+      "type": "CASH_OUT",
+      "amount": 1567549.99,
+      "score": 0.9830848768436696
+    },
+    {
+      "id": "792a98a8d532a17b29d8b98fc3e93b09e123dee601583dde66ea77ccbda9a48c",
+      "step": 536,
+      "type": "TRANSFER",
+      "amount": 232565.37,
+      "score": 0.9571835154442363
+    },
+    {
+      "id": "b792762a4e3c7a4ad276cca46c02a2febe100d898395b13f50982634805df321",
+      "step": 531,
+      "type": "TRANSFER",
+      "amount": 6392800.85,
+      "score": 0.9449225601682073
+    },
+    {
+      "id": "489c445c59709fb849521a1295ecb1e9571bf1f0564e037e021ecc68fb999f27",
+      "step": 527,
+      "type": "CASH_OUT",
+      "amount": 79323.25,
+      "score": 0.8363259801364772
+    },
+    {
+      "id": "652a2103ecfe294c311d653f25e36273246b75baf4057f76a4032d792b1255e1",
+      "step": 523,
+      "type": "TRANSFER",
+      "amount": 5999376.79,
+      "score": 0.8983989665979095
+    },
+    {
+      "id": "7967afb49e63cd67051b2f85434f2bb9a54f5a858e9c96efbe59776f870051c3",
+      "step": 522,
+      "type": "CASH_OUT",
+      "amount": 73561.74,
+      "score": 0.7865948916734931
+    },
+    {
+      "id": "410353fd3f6558a96ab3798a21cb817afdda56a4ca50fd61b7922096c8173f08",
+      "step": 521,
+      "type": "TRANSFER",
+      "amount": 5087422.03,
+      "score": 0.9390888771950346
+    },
+    {
+      "id": "eb30faf637f31f3ab549a68a48f4d9a77cb862a8e6adf6b9134541a2403636db",
+      "step": 521,
+      "type": "CASH_OUT",
+      "amount": 48734.24,
+      "score": 0.7865948916734931
+    },
+    {
+      "id": "a84e58440b78ddb91edf9281c752d7aa9e810257d87ee8d419bcd7f5f7fb08de",
+      "step": 515,
+      "type": "CASH_OUT",
+      "amount": 290211.26,
+      "score": 0.718532387874884
+    },
+    {
+      "id": "5d5f49866012855a5c23352f24d57f52d5be67f712f70d18b56fc613bef572ef",
+      "step": 511,
+      "type": "TRANSFER",
+      "amount": 150929.12,
+      "score": 0.9634898180846744
+    },
+    {
+      "id": "bd5f204ed270550a661492b8fd11cf12eb3ad20c19f5ff1fe08fa2a48a2eca43",
+      "step": 510,
+      "type": "CASH_OUT",
+      "amount": 844348.52,
+      "score": 0.9811325812611708
+    },
+    {
+      "id": "d3a75ae92749f084fe5138a3fdcac13d10a0b1ccbb07e079bba1a7cde3a359c2",
+      "step": 502,
+      "type": "TRANSFER",
+      "amount": 613020.85,
+      "score": 0.9740615046915216
+    },
+    {
+      "id": "2132f79879eae03812a350c2d335533096e21c10d9d81eb3448378e42fa0e69c",
+      "step": 496,
+      "type": "CASH_OUT",
+      "amount": 766151.45,
+      "score": 0.8167197125786617
+    },
+    {
+      "id": "64adc7e2653a2ad90689eea437328494fa798d61bafc2daca161ea5a0088887d",
+      "step": 495,
+      "type": "TRANSFER",
+      "amount": 1248344.84,
+      "score": 0.8858588527601144
+    },
+    {
+      "id": "aa78e1de58ee7b9ed2d9113474b8e53e88de72d6454f38856b0628dd5e18146a",
+      "step": 493,
+      "type": "TRANSFER",
+      "amount": 605108.36,
+      "score": 0.9193992111764678
+    },
+    {
+      "id": "bc25c4b5d994b664ff7c68465728058cc9b56dffca2bf14f9c6d0298c0f4d04e",
+      "step": 490,
+      "type": "CASH_OUT",
+      "amount": 3641525.7,
+      "score": 0.9014923187127053
+    },
+    {
+      "id": "48d93fbd421009a56c2b79182168fcba0b65feab46de5a1af18fa9a9a38e9dd1",
+      "step": 489,
+      "type": "CASH_OUT",
+      "amount": 177925.98,
+      "score": 0.8506339598283994
+    },
+    {
+      "id": "18fb449fa6215072db9b45d3ce310add1dc25eb24f685569502649a793b8e168",
+      "step": 489,
+      "type": "CASH_OUT",
+      "amount": 4241.44,
+      "score": 0.7404696295803733
+    },
+    {
+      "id": "30e501186625f3b05beb99bd8fa60709c726e59772ac87cce2ef7ad42b6c40d3",
+      "step": 481,
+      "type": "TRANSFER",
+      "amount": 1710180.37,
+      "score": 0.980326024483908
+    },
+    {
+      "id": "6ba38fc03fe3ba22ca0fa7c973581892da092aa9a3139ba739a8c76fcad5d037",
+      "step": 481,
+      "type": "TRANSFER",
+      "amount": 832811.84,
+      "score": 0.9740725015315911
+    },
+    {
+      "id": "361ec04887e475afddceee371e8da088b93e2707829668a967f5ac09260c9f43",
+      "step": 477,
+      "type": "TRANSFER",
+      "amount": 9639524.7,
+      "score": 0.9032763219324588
+    },
+    {
+      "id": "461274d7be7f6528c0e8ea78a67ec53affe5cde4adc04e66bcb854554d5097d1",
+      "step": 470,
+      "type": "TRANSFER",
+      "amount": 2198220.97,
+      "score": 0.9293547792729488
+    },
+    {
+      "id": "c9a2f11d928e6e19bfc5e5006f783733adef79a18ef49a8b3b2ecd17176dd5da",
+      "step": 462,
+      "type": "CASH_OUT",
+      "amount": 155028.83,
+      "score": 0.9225031747450498
+    },
+    {
+      "id": "1910194bacaee7723f348330f7583f4c126fc63c37318b716839904f091dc37f",
+      "step": 457,
+      "type": "CASH_OUT",
+      "amount": 1017016.67,
+      "score": 0.975660323461863
+    },
+    {
+      "id": "d73d2f50fa4411ec5a81f721e5b828f5cedaaac87e0944e52c47cb0de9e244d4",
+      "step": 447,
+      "type": "CASH_OUT",
+      "amount": 3339489.46,
+      "score": 0.9491207178522991
+    },
+    {
+      "id": "207110aa84448983be2d419441fbf939555ec706c08a03386445d9bb95456353",
+      "step": 446,
+      "type": "CASH_OUT",
+      "amount": 311487.14,
+      "score": 0.8085551083816885
+    },
+    {
+      "id": "1b34796dab995795e85053e49c6b8ba2e013c0c9c82fd3900b001592ce8d87b6",
+      "step": 444,
+      "type": "TRANSFER",
+      "amount": 1186725.39,
+      "score": 0.9273958637409779
+    },
+    {
+      "id": "5e729e457a2d8e26eb735a1fcc5e4acba6af55e381f5ce24ecba60db02730dac",
+      "step": 442,
+      "type": "CASH_OUT",
+      "amount": 2758096.0,
+      "score": 0.9014923187127053
+    },
+    {
+      "id": "62b268ff4365c8d6bd3c7e605c6d5ce0eb999a2fd52a5b7cbd14e6ec0ecd03b9",
+      "step": 440,
+      "type": "TRANSFER",
+      "amount": 10000000.0,
+      "score": 0.9495941078923948
+    },
+    {
+      "id": "f915a335b1e1a1bc5f662ab3ebc7f4c902c5614b1a88091de50b4f4e689b5e11",
+      "step": 438,
+      "type": "CASH_OUT",
+      "amount": 27286.66,
+      "score": 0.9225059956950039
+    },
+    {
+      "id": "04cf40deb09b9eae0e0c4315a0f99cc5066d024e0f5b4ee9d1e81254dc62416a",
+      "step": 430,
+      "type": "TRANSFER",
+      "amount": 221511.12,
+      "score": 0.9571806944942822
+    },
+    {
+      "id": "d0232ef4014d307a666a57bfa64441108259f76db615c815907a902bcc3e2ce8",
+      "step": 429,
+      "type": "CASH_OUT",
+      "amount": 315712.36,
+      "score": 0.9027966681291744
+    },
+    {
+      "id": "89e8b202c5fae5730ab5db70073e19d3280ddad4c0c688576641d9af7261f4d4",
+      "step": 423,
+      "type": "CASH_OUT",
+      "amount": 3588174.94,
+      "score": 0.9491207178522991
+    },
+    {
+      "id": "5cb439cf771f9105acc4db4148fc77e39af1e860498f42e1e2dd03d95efe5dcb",
+      "step": 419,
+      "type": "CASH_OUT",
+      "amount": 149535.0,
+      "score": 0.7794556865400436
+    },
+    {
+      "id": "1f997448c53809f4e40c02a1444147752cfd7fe4c9064508b23860ce29306812",
+      "step": 417,
+      "type": "CASH_OUT",
+      "amount": 2028897.08,
+      "score": 0.9340416213906574
+    },
+    {
+      "id": "b8af9f91077fb23ab471064a76b36babc395da08e1ac740598662a82869f8573",
+      "step": 411,
+      "type": "CASH_OUT",
+      "amount": 1464008.18,
+      "score": 0.9831152416570191
+    },
+    {
+      "id": "d7e64f687de2497423919f02e7eaa4c59f99af157784dd4c59be16a31abbb579",
+      "step": 409,
+      "type": "CASH_OUT",
+      "amount": 2284476.12,
+      "score": 0.9774466924060299
+    },
+    {
+      "id": "dc263fd90598c6635909d016afc389bbe866a2c25cbbcea901e9e98c6266ca53",
+      "step": 402,
+      "type": "CASH_OUT",
+      "amount": 1232239.39,
+      "score": 0.9253864582512787
+    },
+    {
+      "id": "f00384d5eea841e15ac217eea7114ac143045e2f00cfba9b2d2d6360d5c93d9a",
+      "step": 401,
+      "type": "TRANSFER",
+      "amount": 19511.35,
+      "score": 0.9565348090770773
+    }
+  ]
+}

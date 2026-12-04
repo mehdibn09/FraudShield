@@ -23,6 +23,8 @@ Le [guide du cluster](cluster/README.md) contient les commandes Docker Compose, 
 
 La chaîne peut aussi traiter un [échantillon reproductible du jeu PaySim de Kaggle](cluster/README.md#charger-un-échantillon-paysim-issu-de-kaggle). La console indique la provenance et le nombre de lignes sélectionnées. La configuration Kaggle utilise un volume Delta et un sujet Kafka dédiés.
 
+Le [résultat du traitement PaySim](dossier/Instantane-PaySim.json) provient du CSV publié sur Kaggle. Airflow a entraîné les deux candidats Spark MLlib et publié **150 000 transactions et 206 alertes** après sélection d’un échantillon sur les **6 362 620 transactions** du fichier d’origine. Cet instantané peut également être importé dans la console hors ligne.
+
 ```mermaid
 flowchart LR
   CSV[Historique CSV] --> B[Delta Bronze]
