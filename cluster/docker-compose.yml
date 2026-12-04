@@ -40,10 +40,17 @@ services:
       interval: 15s
       timeout: 10s
       retries: 20
+  topic-init:
+    image: confluentinc/cp-kafka:7.6.1
+    depends_on:
+      broker: {condition: service_healthy}
+    entrypoint: ["kafka-topics"]
+    command: ["--bootstrap-server", "broker:9092", "--create", "--if-not-exists", "--topic", "fraudshield.transactions", "--partitions", "1", "--replication-factor", "1"]
   connect:
     image: confluentinc/cp-kafka-connect:7.6.1
     depends_on:
       broker: {condition: service_healthy}
+      topic-init: {condition: service_completed_successfully}
     environment:
       CONNECT_BOOTSTRAP_SERVERS: broker:9092
       CONNECT_REST_ADVERTISED_HOST_NAME: connect
