@@ -14,7 +14,8 @@ def write_bundle(filename):
     database = {
         "database_name": "FraudShield Gold", "uuid": uid("database"), "version": version,
         "sqlalchemy_uri": f"postgresql+psycopg2://bi_reader:{password}@warehouse:5432/fraudshield",
-        "allow_dml": False, "allow_ctas": False, "expose_in_sqllab": False,
+        "allow_dml": False, "allow_ctas": False, "allow_csv_upload": False,
+        "expose_in_sqllab": False, "extra": {},
     }
     columns = {"step": "INTEGER", "type": "TEXT", "transactions": "BIGINT",
                "alerts": "BIGINT", "suspicious_amount": "NUMERIC"}
