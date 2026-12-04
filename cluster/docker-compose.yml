@@ -1,0 +1,174 @@
+name: fraudshield-academic
+x-engine: &engine
+  image: fraudshield-academic-engine:1
+  build: .
+  environment: &common
+    MLFLOW_TRACKING_URI: http://mlflow:5000
+    DB_PASSWORD: ${DB_PASSWORD:?Initialiser les secrets}
+    BI_PASSWORD: ${BI_PASSWORD:?Initialiser les secrets}
+    PSEUDONYM_KEY: ${PSEUDONYM_KEY:?Initialiser les secrets}
+    OPENBLAS_NUM_THREADS: "1"
+    OMP_NUM_THREADS: "1"
+    GE_USAGE_STATS: "false"
+    SPARK_SUBMIT_OPTS: "-XX:ActiveProcessorCount=2"
+  volumes:
+    - lake:/data
+    - ./data/input:/data/input
+    - ./data/export:/data/export
+    - ./jobs:/opt/fraudshield/jobs:ro
+services:
+  broker:
+    image: confluentinc/cp-kafka:7.6.1
+    hostname: broker
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@broker:29093
+      KAFKA_LISTENERS: INTERNAL://:9092,CONTROLLER://:29093
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://broker:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_HEAP_OPTS: -Xms128m -Xmx384m
+      CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+    volumes: [broker:/var/lib/kafka/data]
+    healthcheck:
+      test: ["CMD-SHELL","kafka-topics --bootstrap-server broker:9092 --list >/dev/null"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+  connect:
+    image: confluentinc/cp-kafka-connect:7.6.1
+    depends_on:
+      broker: {condition: service_healthy}
+    environment:
+      CONNECT_BOOTSTRAP_SERVERS: broker:9092
+      CONNECT_REST_ADVERTISED_HOST_NAME: connect
+      CONNECT_GROUP_ID: fraudshield-connect
+      CONNECT_CONFIG_STORAGE_TOPIC: fs.connect.config
+      CONNECT_OFFSET_STORAGE_TOPIC: fs.connect.offset
+      CONNECT_STATUS_STORAGE_TOPIC: fs.connect.status
+      CONNECT_CONFIG_STORAGE_REPLICATION_FACTOR: 1
+      CONNECT_OFFSET_STORAGE_REPLICATION_FACTOR: 1
+      CONNECT_STATUS_STORAGE_REPLICATION_FACTOR: 1
+      CONNECT_KEY_CONVERTER: org.apache.kafka.connect.storage.StringConverter
+      CONNECT_VALUE_CONVERTER: org.apache.kafka.connect.storage.StringConverter
+      CONNECT_PLUGIN_PATH: /usr/share/java,/usr/share/filestream-connectors
+      KAFKA_HEAP_OPTS: -Xms128m -Xmx384m
+    volumes: [./data/input:/input:ro]
+    healthcheck:
+      test: ["CMD-SHELL","curl -fsS localhost:8083/connectors >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+  connector-init:
+    image: python:3.11-slim-bookworm
+    depends_on:
+      connect: {condition: service_healthy}
+    volumes: [./jobs:/jobs:ro]
+    command: ["python","/jobs/connect_setup.py"]
+  warehouse:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: fraudshield
+      POSTGRES_USER: fraudshield
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes: [warehouse:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U fraudshield -d fraudshield"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  mlflow:
+    <<: *engine
+    environment: {OPENBLAS_NUM_THREADS: "1"}
+    volumes: [mlruns:/mlruns]
+    command: ["mlflow","server","--host","0.0.0.0","--port","5000","--workers","1","--backend-store-uri","sqlite:////mlruns/runs.db","--artifacts-destination","/mlruns/artifacts"]
+    ports: ["127.0.0.1:15000:5000"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 8s
+      timeout: 5s
+      retries: 30
+  engine:
+    <<: *engine
+    depends_on:
+      mlflow: {condition: service_healthy}
+      warehouse: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8765/health')"]
+      interval: 8s
+      timeout: 5s
+      retries: 30
+  stream:
+    <<: *engine
+    depends_on:
+      engine: {condition: service_healthy}
+      connector-init: {condition: service_completed_successfully}
+    command: ["python","jobs/run.py","stream"]
+    restart: on-failure
+  airflow:
+    image: apache/airflow:2.9.3
+    depends_on:
+      engine: {condition: service_healthy}
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__WEBSERVER__WORKERS: "1"
+      AIRFLOW__SCHEDULER__PARSING_PROCESSES: "1"
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////opt/airflow/state/airflow.db
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    user: "50000:0"
+    volumes:
+      - airflow:/opt/airflow/state
+      - ./dags:/opt/airflow/dags:ro
+    command:
+      - bash
+      - -ec
+      - |
+        airflow db migrate
+        if ! airflow users list --output json | python -c "import json,sys;sys.exit(not any(u['username']=='admin' for u in json.load(sys.stdin)))"; then
+          airflow users create --username admin --password "$$ADMIN_PASSWORD" --firstname Fraud --lastname Shield --role Admin --email admin@localhost.local
+        fi
+        airflow scheduler &
+        exec airflow webserver
+    ports: ["127.0.0.1:18080:8080"]
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    volumes: [./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro,prometheus:/prometheus]
+  grafana:
+    image: grafana/grafana:11.3.1
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    ports: ["127.0.0.1:13000:3000"]
+    volumes:
+      - grafana:/var/lib/grafana
+      - ./monitoring/prom.yml:/etc/grafana/provisioning/datasources/prom.yml:ro
+      - ./monitoring/provider.yml:/etc/grafana/provisioning/dashboards/provider.yml:ro
+      - ./monitoring/dashboard.json:/var/lib/fraudshield/dashboard.json:ro
+  superset:
+    profiles: [bi]
+    image: fraudshield-academic-superset:1
+    build: {context: ./bi, dockerfile: Superset.Dockerfile}
+    environment:
+      SUPERSET_SECRET_KEY: ${APP_KEY}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      BI_PASSWORD: ${BI_PASSWORD}
+    depends_on:
+      warehouse: {condition: service_healthy}
+    volumes: [superset:/app/superset_home,./bi:/init:ro]
+    ports: ["127.0.0.1:18088:8088"]
+    command: ["/bin/bash","/init/boot.sh"]
+volumes:
+  broker:
+  lake:
+  warehouse:
+  airflow:
+  mlruns:
+  grafana:
+  prometheus:
+  superset:

@@ -1,0 +1,58 @@
+# FraudShield
+
+Plateforme décisionnelle de détection des fraudes sur transactions financières synthétiques. Le projet comporte une console d’analyse autonome, une chaîne distribuée et un dossier de soutenance.
+
+## Ouvrir la démonstration
+
+1. Extraire toute l’archive dans un dossier local.
+2. Ouvrir `index.html` dans Edge, Chrome ou Firefox. La démonstration fonctionne hors ligne et démarre avec 2 016 transactions synthétiques indépendantes de l’évaluation.
+3. Examiner une alerte et modifier sa décision de revue. Filtrer les transactions par période de simulation, type ou identifiant, puis exporter la sélection.
+4. Ouvrir **Sources de données** pour importer un CSV au schéma PaySim ou un instantané Gold. Le modèle local traite jusqu’à 50 000 lignes par fichier. L’export Gold contient les agrégats et les dernières alertes détaillées.
+
+Sous Windows, `Demarrer.cmd` lance la console en loopback lorsque Node.js est disponible. Avec ce serveur, **Sources de données → Suivre le cluster** actualise toutes les 15 secondes l’instantané produit par la pile Docker. Les données importées et les décisions locales sont stockées par le navigateur pour l’origine courante. Pour retrouver ses revues, ouvrir la console avec la même adresse.
+
+## Exécuter la chaîne distribuée
+
+Le [guide du cluster](cluster/README.md) contient les commandes Docker Compose, les adresses des services et le protocole de démonstration. Le fichier [docker-compose.yml](cluster/docker-compose.yml) est situé dans ce même dossier.
+
+```mermaid
+flowchart LR
+  CSV[Historique CSV] --> B[Delta Bronze batch]
+  Replay[Rejeu CSV] --> Connect[Kafka Connect]
+  Connect --> Kafka --> S[Delta Bronze stream]
+  B --> Q[Great Expectations et Spark]
+  S --> Q
+  Q --> Silver[Delta Silver]
+  Silver --> ML[Spark MLlib]
+  ML --> MF[MLflow]
+  Silver --> Gold[Delta Gold et cube Spark SQL]
+  ML --> Gold
+  Gold --> Console[Console FraudShield]
+  Gold --> BI[PostgreSQL et Superset]
+  Airflow --> Q
+  Airflow --> ML
+  Engine[Pipeline] --> Monitoring[Prometheus et Grafana]
+```
+
+En mode Lambda, le chargement historique et le flux ont chacun leur table Bronze. La couche Gold consolide les transactions qualifiées pour servir les indicateurs. Le retour analyste de la console est stocké dans le navigateur et reste indépendant de l’entraînement.
+
+## Vérifier les résultats locaux
+
+```powershell
+node model/verify.js
+```
+
+La forêt aléatoire a été sélectionnée sur la validation chronologique. Sur les 6 400 observations du test synthétique final, elle a signalé 156 transactions, dont 71 fraudes. Le test contient 117 fraudes. Le rappel est de 60,68 %, la précision de 45,51 %, le F1 de 0,5201 et l’aire sous la courbe précision-rappel de 0,3685. Les montants sont exprimés en unités monétaires du simulateur. Les résultats concernent le générateur livré. L’entraînement distribué suit son propre protocole et produit son propre export.
+
+[Description du modèle local et protocole de reproduction](model/README.md)
+
+## Dossier de soutenance
+
+- [Rapport technique](dossier/Rapport-technique.pdf)
+- [Présentation](dossier/Soutenance.pptx)
+- [Proposition de projet](dossier/Proposition-de-projet.pdf)
+- [Fiche individuelle à renseigner](dossier/Contribution-individuelle.pdf)
+
+Le dossier de code peut être placé dans un dépôt Git du trinôme. La fiche de proposition et les contributions demandent la validation du professeur et les renseignements du groupe.
+
+
