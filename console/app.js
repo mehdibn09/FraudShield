@@ -66,7 +66,10 @@ function validateGold(g){
  if(!g||typeof g.generated_at!=="string"||!Number.isFinite(Date.parse(g.generated_at))||typeof g.model_version!=="string"||!frac(g.threshold)||!g.kpis||!int(g.kpis.transactions)||!int(g.kpis.alerts)||g.kpis.alerts>g.kpis.transactions||!frac(g.kpis.suspicion_rate)||!num(g.kpis.suspicious_amount))throw Error("En-tête Gold ou indicateurs invalides.");
  for(const k of ["by_step","by_type","recent_alerts"])if(!Array.isArray(g[k]))throw Error("Section Gold absente : "+k);
  for(const [list,test] of [[g.by_step,r=>int(r.step)],[g.by_type,r=>types.includes(r.type)]]){if(!list.every(r=>r&&test(r)&&int(r.alerts)&&int(r.transactions)&&r.alerts<=r.transactions)||list.reduce((s,v)=>s+v.transactions,0)!==g.kpis.transactions||list.reduce((s,v)=>s+v.alerts,0)!==g.kpis.alerts)throw Error("Ventilation incompatible avec les totaux Gold.")}
- if(!g.recent_alerts.every(r=>r&&typeof r.id==="string"&&r.id&&int(r.step)&&types.includes(r.type)&&num(r.amount)&&frac(r.score)))throw Error("Détail des alertes Gold invalide.");
+ const rate=g.kpis.transactions?g.kpis.alerts/g.kpis.transactions:0;
+ if(Math.abs(g.kpis.suspicion_rate-rate)>1e-8)throw Error("Le taux de suspicion ne correspond pas aux totaux Gold.");
+ const validAlerts=g.recent_alerts.every(r=>r&&typeof r.id==="string"&&r.id&&int(r.step)&&types.includes(r.type)&&num(r.amount)&&frac(r.score)&&r.score>=g.threshold);
+ if(!validAlerts||g.recent_alerts.length>g.kpis.alerts||new Set(g.recent_alerts.map(r=>r.id)).size!==g.recent_alerts.length)throw Error("Détail des alertes Gold invalide.");
  for(const k of ["accuracy","precision","recall","f1","roc_auc","pr_auc"])if(!frac(g.metrics?.[k]))throw Error("Métrique absente ou invalide : "+k);for(const k of ["tp","tn","fp","fn"])if(!int(g.metrics?.[k]))throw Error("Matrice de confusion invalide.");g.by_step.sort((a,b)=>a.step-b.step);return g
 }
 function openStorage(){return new Promise((resolve,reject)=>{const req=indexedDB.open("FraudShieldConsoleV1",1);req.onupgradeneeded=()=>req.result.createObjectStore("console");req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
