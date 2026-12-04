@@ -41,5 +41,7 @@ docker compose logs --tail 100 connector-init stream
 6. Après la première publication Gold, démarrer Superset avec `docker compose --profile bi up -d --build superset`. Ouvrir le tableau de bord local à `/superset/dashboard/fraudshield/`. Les métriques Superset s’appuient sur le cube PostgreSQL alimenté par Gold.
 7. Consulter le [catalogue](catalogue.md) pour le lignage et les droits.
 
+`powershell -NoProfile -ExecutionPolicy Bypass -File .\Test-Rejeu.ps1` automatise le rejeu d’un lot historique ainsi que la comparaison des agrégats Gold. Lancer ce contrôle après le premier DAG, avec le cluster au repos et sans autre activité d’ingestion ou d’entraînement.
+
 Pour arrêter proprement les conteneurs en conservant les données, utiliser `docker compose stop`. Les résultats du moteur local et ceux de Spark sont issus de protocoles et de jeux distincts. Relever le temps de traitement et les effectifs après chaque essai pour documenter la démonstration.
 

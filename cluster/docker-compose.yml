@@ -110,10 +110,17 @@ services:
       connector-init: {condition: service_completed_successfully}
     command: ["python","jobs/run.py","stream"]
     restart: on-failure
+  airflow-init:
+    image: apache/airflow:2.9.3
+    user: "0:0"
+    entrypoint: ["/bin/sh", "-ec"]
+    command: ["chown 50000:0 /opt/airflow/state && chmod 0770 /opt/airflow/state"]
+    volumes: [airflow:/opt/airflow/state]
   airflow:
     image: apache/airflow:2.9.3
     depends_on:
       engine: {condition: service_healthy}
+      airflow-init: {condition: service_completed_successfully}
     environment:
       AIRFLOW__CORE__LOAD_EXAMPLES: "false"
       AIRFLOW__CORE__EXECUTOR: SequentialExecutor
