@@ -81,8 +81,13 @@ class Handler(BaseHTTPRequestHandler):
         self.reply(202,runs[rid])
 
 if __name__=="__main__":
-    (ROOT/"input").mkdir(parents=True,exist_ok=True)
-    if not (ROOT/"input/history.csv").exists():
-        generate(ROOT/"input/history.csv")
-    (ROOT/"input/replay.csv").touch()
+    input_dir = ROOT/"input"
+    input_dir.mkdir(parents=True,exist_ok=True)
+    history = input_dir/"history.csv"
+    if os.getenv("FRAUDSHIELD_REQUIRE_INPUT") == "1":
+        if not history.is_file() or not (input_dir/"source.json").is_file():
+            raise SystemExit("Le CSV historique et son manifeste de provenance sont requis.")
+    elif not history.exists():
+        generate(history)
+    (input_dir/os.getenv("FRAUDSHIELD_REPLAY_FILE","replay.csv")).touch()
     ThreadingHTTPServer(("0.0.0.0",8765),Handler).serve_forever()

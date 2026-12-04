@@ -1,5 +1,6 @@
 """Publie le cube additif et les alertes, puis la vue JSON du même instantané."""
 from datetime import datetime, timezone
+import json
 import os
 import psycopg2
 from psycopg2.extras import execute_values
@@ -47,6 +48,9 @@ def publish(s,manifest):
     def compact(row,dim):
         return {key:row[key] for key in (dim,"transactions","alerts")}
     doc = {k:manifest[k] for k in ("model_version","threshold","metrics")}
+    provenance = ROOT/"input/source.json"
+    if provenance.is_file():
+        doc["dataset"] = json.loads(provenance.read_text(encoding="utf-8"))
     doc.update(generated_at=datetime.now(timezone.utc).isoformat(),kpis={
         "transactions":total["transactions"],"alerts":total["alerts"],
         "suspicion_rate":total["alerts"]/max(1,total["transactions"]),

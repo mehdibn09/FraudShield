@@ -21,6 +21,8 @@ Depuis le serveur web local, la console utilise par défaut la publication Gold 
 
 Le [guide du cluster](cluster/README.md) contient les commandes Docker Compose, les adresses des services et le protocole de démonstration. Le fichier [docker-compose.yml](cluster/docker-compose.yml) est situé dans ce même dossier.
 
+La chaîne peut aussi traiter un [échantillon reproductible du jeu PaySim de Kaggle](cluster/README.md#charger-un-échantillon-paysim-issu-de-kaggle). La console indique la provenance et le nombre de lignes sélectionnées. La configuration Kaggle utilise un volume Delta et un sujet Kafka dédiés.
+
 ```mermaid
 flowchart LR
   CSV[Historique CSV] --> B[Delta Bronze]

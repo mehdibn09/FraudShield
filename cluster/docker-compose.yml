@@ -7,13 +7,16 @@ x-engine: &engine
     DB_PASSWORD: ${DB_PASSWORD:?Initialiser les secrets}
     BI_PASSWORD: ${BI_PASSWORD:?Initialiser les secrets}
     PSEUDONYM_KEY: ${PSEUDONYM_KEY:?Initialiser les secrets}
+    FRAUDSHIELD_KAFKA_TOPIC: ${FRAUDSHIELD_KAFKA_TOPIC:-fraudshield.transactions}
+    FRAUDSHIELD_REPLAY_FILE: ${FRAUDSHIELD_REPLAY_FILE:-replay.csv}
+    FRAUDSHIELD_REQUIRE_INPUT: ${FRAUDSHIELD_REQUIRE_INPUT:-0}
     OPENBLAS_NUM_THREADS: "1"
     OMP_NUM_THREADS: "1"
     GE_USAGE_STATS: "false"
     SPARK_SUBMIT_OPTS: "-XX:ActiveProcessorCount=2"
   volumes:
     - lake:/data
-    - ./data/input:/data/input
+    - ${FRAUDSHIELD_INPUT_DIR:-./data/input}:/data/input
     - ./data/export:/data/export
     - ./jobs:/opt/fraudshield/jobs:ro
 services:
@@ -45,7 +48,7 @@ services:
     depends_on:
       broker: {condition: service_healthy}
     entrypoint: ["kafka-topics"]
-    command: ["--bootstrap-server", "broker:9092", "--create", "--if-not-exists", "--topic", "fraudshield.transactions", "--partitions", "1", "--replication-factor", "1"]
+    command: ["--bootstrap-server", "broker:9092", "--create", "--if-not-exists", "--topic", "${FRAUDSHIELD_KAFKA_TOPIC:-fraudshield.transactions}", "--partitions", "1", "--replication-factor", "1"]
   connect:
     image: confluentinc/cp-kafka-connect:7.6.1
     depends_on:
@@ -65,7 +68,8 @@ services:
       CONNECT_VALUE_CONVERTER: org.apache.kafka.connect.storage.StringConverter
       CONNECT_PLUGIN_PATH: /usr/share/java,/usr/share/filestream-connectors
       KAFKA_HEAP_OPTS: -Xms128m -Xmx384m
-    volumes: [./data/input:/input:ro]
+    volumes:
+      - ${FRAUDSHIELD_INPUT_DIR:-./data/input}:/input:ro
     healthcheck:
       test: ["CMD-SHELL","curl -fsS localhost:8083/connectors >/dev/null"]
       interval: 10s
@@ -76,6 +80,9 @@ services:
     depends_on:
       connect: {condition: service_healthy}
     volumes: [./jobs:/jobs:ro]
+    environment:
+      FRAUDSHIELD_KAFKA_TOPIC: ${FRAUDSHIELD_KAFKA_TOPIC:-fraudshield.transactions}
+      FRAUDSHIELD_REPLAY_FILE: ${FRAUDSHIELD_REPLAY_FILE:-replay.csv}
     command: ["python","/jobs/connect_setup.py"]
   warehouse:
     image: postgres:16
@@ -181,6 +188,7 @@ services:
 volumes:
   broker:
   lake:
+    name: ${FRAUDSHIELD_LAKE_VOLUME:-fraudshield-academic_lake}
   warehouse:
   airflow:
   mlruns:

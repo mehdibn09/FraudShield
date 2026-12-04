@@ -13,7 +13,27 @@ docker compose up -d --build
 docker compose ps
 ```
 
-La configuration locale crée `.env` avec des secrets propres à la machine et initialise `data/input/replay.csv`. Au premier démarrage, le service moteur génère un historique de 3 072 transactions si `data/input/history.csv` est absent. Pour utiliser PaySim officiel, placer le CSV sous ce nom avant de démarrer. Le [dataset PaySim](https://www.kaggle.com/datasets/ealaxi/paysim1) est disponible auprès de son auteur.
+La configuration locale crée `.env` avec des secrets propres à la machine et initialise `data/input/replay.csv`. Au premier démarrage en configuration standard, le moteur génère un historique de 3 072 transactions si aucun CSV historique n’est déjà disponible. La procédure suivante permet de charger et d’identifier une source Kaggle séparée.
+
+## Charger un échantillon PaySim issu de Kaggle
+
+Télécharger l’archive depuis la [fiche PaySim sur Kaggle](https://www.kaggle.com/datasets/ealaxi/paysim1). La commande suivante sélectionne 150 000 transactions sur l’ensemble du fichier, conserve leur ordre et produit un manifeste de provenance avec l’empreinte SHA-256 de l’archive.
+
+```powershell
+python jobs/prepare_paysim.py data/paysim-kaggle.zip data/paysim/input --rows 150000
+```
+
+Après avoir arrêté le moteur et le flux, ajouter ces lignes au fichier `.env` pour isoler PaySim dans un autre volume Delta et un autre sujet Kafka.
+
+```dotenv
+FRAUDSHIELD_INPUT_DIR=./data/paysim/input
+FRAUDSHIELD_KAFKA_TOPIC=fraudshield.paysim.transactions
+FRAUDSHIELD_REPLAY_FILE=replay-paysim.csv
+FRAUDSHIELD_REQUIRE_INPUT=1
+FRAUDSHIELD_LAKE_VOLUME=fraudshield-academic_paysim_lake
+```
+
+Relancer le projet Docker Compose, puis déclencher le DAG `fraudshield_lambda`. Le moteur entraîne les modèles sur l’historique configuré. La console affiche **PaySim · Kaggle** et la taille de l’échantillon dès la première publication. Les données et les secrets restent dans l’installation locale. En mode PaySim, le script de rejeu utilise `data/paysim/input/replay-paysim.csv`.
 
 | Service | Adresse locale | Utilisation |
 | --- | --- | --- |

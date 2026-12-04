@@ -10,7 +10,7 @@ from pyspark.sql import functions as F
 
 def stream(s):
     from kafka import KafkaConsumer, TopicPartition
-    topic = "fraudshield.transactions"
+    topic = os.getenv("FRAUDSHIELD_KAFKA_TOPIC","fraudshield.transactions")
     broker = "broker:9092"
     reader = (s.readStream.format("kafka").option("kafka.bootstrap.servers",broker)
         .option("subscribe",topic).option("startingOffsets","earliest").option("maxOffsetsPerTrigger",2000).load())

@@ -1,11 +1,14 @@
 """Création idempotente du connecteur source, puis vérification de sa tâche."""
 import json
+import os
 import time
 from urllib.error import HTTPError
 from urllib.request import Request,urlopen
 URL="http://connect:8083/connectors/paysim-csv"
 config={"connector.class":"org.apache.kafka.connect.file.FileStreamSourceConnector",
-        "tasks.max":"1","file":"/input/replay.csv","topic":"fraudshield.transactions"}
+        "tasks.max":"1",
+        "file":"/input/"+os.getenv("FRAUDSHIELD_REPLAY_FILE","replay.csv"),
+        "topic":os.getenv("FRAUDSHIELD_KAFKA_TOPIC","fraudshield.transactions")}
 request = Request(URL+"/config",method="PUT",data=json.dumps(config).encode(),headers={"Content-Type":"application/json"})
 for attempt in range(15):
     try:

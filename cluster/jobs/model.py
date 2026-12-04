@@ -37,7 +37,12 @@ def threshold_for(validation):
         F.desc("f1"),F.desc("threshold")).first()["threshold"]
 
 def train(s):
-    mlflow.set_experiment("FraudShield-MLlib")
+    provenance = ROOT/"input/source.json"
+    dataset = json.loads(provenance.read_text(encoding="utf-8")) if provenance.is_file() else {}
+    experiment = "FraudShield-MLlib"
+    if dataset.get("name"):
+        experiment += " | " + dataset["name"]
+    mlflow.set_experiment(experiment)
     data = features(s).where("label IS NOT NULL").cache()
     steps = [r.step for r in data.select("step").distinct().orderBy("step").collect()]
     if len(steps)<5:
@@ -64,6 +69,8 @@ def train(s):
             metrics = measures(validation,threshold)
             validation.unpersist()
             mlflow.log_params({"algorithm":name,"validation_from":v_start,"test_from":t_start,
+                               "dataset":dataset.get("name","Historique local"),
+                               **({"input_rows":dataset["input_rows"],"archive_sha256":dataset["archive_sha256"]} if dataset else {}),
                                "threshold":threshold,"positive_weight":ratio,"features":",".join(FEATURES),
                                **({"maxIter":35,"regParam":.05} if name=="logistic" else {"seed":712,"numTrees":24,"maxDepth":5})})
             mlflow.log_metrics({"val_"+k:v for k,v in metrics.items()})

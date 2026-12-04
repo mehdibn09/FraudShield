@@ -2,6 +2,7 @@
 import argparse
 import csv
 import math
+import os
 from pathlib import Path
 import random
 import time
@@ -44,7 +45,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("mode",choices=["generate","replay"])
     p.add_argument("--input",type=Path,default=Path("/data/input/history.csv"))
-    p.add_argument("--output",type=Path,default=Path("/data/input/replay.csv"))
+    p.add_argument("--output",type=Path,default=Path("/data/input")/os.getenv("FRAUDSHIELD_REPLAY_FILE","replay.csv"))
     p.add_argument("--limit",type=int,default=100)
     p.add_argument("--delay",type=float,default=.05)
     a = p.parse_args()
