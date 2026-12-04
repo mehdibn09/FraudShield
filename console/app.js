@@ -9,6 +9,8 @@ const paths={shield:"M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6z M8 12l3 3 5-6",ho
 const icon=k=>'<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>';
 const pages={home:"Vue d’ensemble",alert:"Alertes",flow:"Transactions",model:"Évaluation du modèle",data:"Sources de données"};
 const state={page:"home",rows:[],mode:"demo",gold:null,period:"all",type:"all",status:"all",search:"",pageNo:0,review:{},store:null,sourceKey:"demo"};
+const canFollowCluster = /^https?:$/.test(location.protocol);
+let sourceRevision = 0;
 const statuses=["À examiner","En analyse","Classée légitime","Fraude confirmée"];
 function toast(msg){$("notice").textContent=msg;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$("notice").textContent="",6500)}
 function setPage(){const key=location.hash.slice(1);state.page=Object.hasOwn(pages,key)?key:"home";state.pageNo=0;state.search="";$("sidebar").classList.remove("open");$("menu").setAttribute("aria-expanded","false");render()}
@@ -45,7 +47,14 @@ function metricPage(){
  return heading("Évaluation du modèle",gold?"Résultats de l’entraînement Spark associé à cet instantané.":"Résultats mesurés sur le jeu synthétique de test, après sélection du seuil.")+'<div class="cards">'+card("Précision",pct(m.precision),"Fraudes parmi les alertes","alert")+card("Rappel",pct(m.recall),"Fraudes retrouvées","rate")+card("Score F1",fmt(m.f1,4),"Moyenne harmonique","model")+card("PR-AUC",fmt(gold?m.pr_auc:m.prAuc,4),"Aire sous la courbe PR","model")+'</div><div class="grid"><section class="panel"><h2>Matrice de confusion</h2><p class="sub">Effectifs au seuil retenu</p><div class="scroll"><table><thead><tr><th>Classe observée</th><th>Non signalée</th><th>Signalée</th></tr></thead><tbody>'+matrix.map((row,i)=>'<tr><th>'+(i?"Fraude":"Légitime")+'</th>'+row.map(v=>'<td>'+fmt(v)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div></section><section class="panel"><h2>Paramètres de décision</h2><div class="details">'+detail("Seuil",fmt(gold?state.gold.threshold:a.threshold,4))+detail("Exactitude",pct(m.accuracy))+detail("ROC-AUC",fmt(gold?m.roc_auc:m.rocAuc,4))+detail("Version",escapeHTML(gold?state.gold.model_version:a.version))+'</div></section></div>'+comparison+'<p class="method">Le score classe les opérations par risque. Une alerte déclenche un examen humain. Les performances mesurées dépendent de la population évaluée.</p>'
 }
 function sources(){const g=state.mode==="gold";return heading("Sources de données","Choisissez les données utilisées par la console.")+'<section class="panel"><div class="sectionhead"><div><h2>Source active</h2><p class="sub">'+escapeHTML(sourceLabel())+'</p></div><span class="tag">'+fmt(g?state.gold.kpis.transactions:state.rows.length)+' opérations</span></div>'+(g?'<p>Export produit le '+escapeHTML(state.gold.generated_at)+'. La console affiche les agrégats de la couche Gold et le détail des dernières alertes.</p>':'<p>Les scores sont calculés localement avec le modèle '+escapeHTML(FraudArtifacts.version)+'. Les décisions de revue sont conservées dans ce navigateur.</p>')+'</section><div class="grid"><section class="panel"><h2>Transactions au format PaySim</h2><p class="method">Chargez un extrait CSV de 50 000 lignes maximum. Les fichiers plus volumineux sont traités par le pipeline Spark. Les doublons exacts du fichier sont écartés.</p><div class="actions" style="margin-top:18px"><label class="file">Importer un CSV<input id="csvFile" type="file" accept=".csv,text/csv"></label><button id="sample">Télécharger un exemple</button></div></section><section class="panel"><h2>Instantané Gold</h2><p class="method">Ouvrez le fichier dashboard.json produit par le cluster. En mode serveur local, vous pouvez aussi suivre sa mise à jour.</p><div class="actions" style="margin-top:18px"><label class="file">Ouvrir un JSON<input id="jsonFile" type="file" accept=".json,application/json"></label><button id="connectGold">Suivre le cluster</button></div></section></div><section class="panel"><div class="sectionhead"><div><h2>Jeu de démonstration</h2><p class="sub">Transactions synthétiques reproductibles, indépendantes du test du modèle.</p></div><button id="demo">Charger la démonstration</button></div></section><p id="importstatus" role="status" aria-live="polite"></p>'}
-function sourceLabel(){return ({demo:"Données de démonstration",csv:"Extrait CSV · "+(state.filename||"PaySim"),gold:(state.live?"Gold · suivi du cluster":"Gold · instantané")})[state.mode]}
+function sourceLabel() {
+ if (state.mode === "gold") {
+  if (state.live) return "Gold · actualisation automatique";
+  return state.followCluster ? "Gold · dernier instantané reçu" : "Gold · instantané";
+ }
+ if (state.mode === "csv") return "Extrait CSV · " + (state.filename || "PaySim");
+ return state.followCluster ? "Démonstration · en attente de Gold" : "Données de démonstration";
+}
 function render(){const p=state.page;$("crumb").textContent=pages[p];$("source").textContent=sourceLabel();$("nav").innerHTML=Object.entries(pages).map(([k,v])=>'<a href="#'+k+'" '+(p===k?'class="active" aria-current="page"':'')+'>'+icon(k)+v+'</a>').join("");$("view").innerHTML=p==="home"?overview():p==="flow"||p==="alert"?listing():p==="model"?metricPage():sources();if(p==="alert"||p==="flow"){paintList();$("search").oninput=e=>{state.search=e.target.value;state.pageNo=0;paintList()};if($("status"))$("status").onchange=e=>{state.status=e.target.value;state.pageNo=0;paintList()}}for(const key of ["period","type"])if($(key))$(key).onchange=e=>{state[key]=e.target.value;state.pageNo=0;render()};if($("download"))$("download").onclick=downloadView;if(p==="data"){for(const [id,kind] of [["csvFile","csv"],["jsonFile","gold"]])$(id).onchange=e=>importFile(e.target.files[0],kind);$("demo").onclick=()=>changeSource("demo",null);$("connectGold").onclick=followGold;$("sample").onclick=()=>csvDownload("exemple-paysim.csv",fields,FraudDemo.slice(0,25))}}
 function modal(id){const r=state.rows.find(v=>v.txId===id);if(!r)return;const dd=(k,v)=>'<div><small>'+k+'</small><b>'+escapeHTML(v)+'</b></div>';$("dialogbody").innerHTML='<p class="eyebrow">FICHE TRANSACTION</p><h2>'+escapeHTML(id)+'</h2><div class="details">'+dd("Opération",typeName(r.type))+dd("Heure de simulation","H "+r.step)+dd("Montant",fmt(r.amount,2)+" UM")+dd("Score du modèle",pct(r.score))+dd("Décision automatique",r.alert?"Signalée":"Non signalée")+dd("Seuil",pct(state.mode==="gold"?state.gold.threshold:FraudArtifacts.threshold))+'</div>'+(r.reasons?.length?'<h3>Indicateurs observés</h3><ul class="list">'+r.reasons.map(v=>'<li>'+escapeHTML(v)+'</li>').join("")+'</ul>':'')+(r.alert?'<label>Décision de revue <select id="review">'+options(statuses.map(s=>[s,s]),statusOf(r))+'</select></label><p class="method">Suivi local à ce navigateur et à cette source.</p>':'');if($("review"))$("review").onchange=async e=>{let k=reviewKey(r),old=state.review[k];state.review[k]=e.target.value;try{await persist("reviews",state.review);render();toast("Décision enregistrée.")}catch{if(old)state.review[k]=old;else delete state.review[k];e.target.value=statusOf(r);toast("Stockage indisponible. La décision n’a pas pu être enregistrée.")}};$("detail").showModal()}
 function saveFile(name,text,mime){const url=URL.createObjectURL(new Blob([text],{type:mime})),a=document.createElement("a");a.download=name;a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
@@ -76,15 +85,102 @@ function openStorage(){return new Promise((resolve,reject)=>{const req=indexedDB
 function persist(k,v){if(!state.store)return Promise.reject(Error("Stockage indisponible"));return new Promise((res,rej)=>{const tx=state.store.transaction("console","readwrite");tx.objectStore("console").put(v,k);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error)})}
 function readKey(k){return new Promise((res,rej)=>{const q=state.store.transaction("console").objectStore("console").get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
 function prepare(mode,data){if(mode==="gold"){const g=validateGold(data.payload);return {rows:g.recent_alerts.map(r=>({...r,txId:r.id,alert:true})),gold:g,sourceKey:"gold:"+g.model_version,maxStep:0}}const rows=FraudModel.scoreRows(mode==="demo"?FraudDemo:data.payload,FraudArtifacts);return {rows,gold:null,maxStep:rows.reduce((m,r)=>Math.max(m,r.step),0),sourceKey:mode==="csv"?"csv:"+data.digest:"demo"}}
-async function changeSource(mode,data,restore=false){const next=prepare(mode,data);if(!restore){try{await persist("source",{mode,data})}catch{toast("Source chargée pour cette session. Stockage local indisponible.")}}Object.assign(state,next,{mode,filename:data?.name||"",period:"all",type:"all",status:"all",pageNo:0,live:false});render();if(!restore)toast("Source chargée · "+fmt(mode==="gold"?next.gold.kpis.transactions:next.rows.length)+" transactions")}
+async function changeSource(mode,data,restore=false) {
+ const next = prepare(mode,data);
+ const revision = ++sourceRevision;
+ renderedGoldTime = undefined;
+ Object.assign(state,next,{mode,filename:data?.name||"",period:"all",type:"all",status:"all",pageNo:0,live:false,followCluster:false});
+ render();
+ if (restore) return;
+ try {
+  await persist("source",{mode,data});
+  if (revision === sourceRevision) toast("Source chargée · "+fmt(mode==="gold"?next.gold.kpis.transactions:next.rows.length)+" transactions");
+ } catch {
+  if (revision === sourceRevision) toast("Source chargée pour cette session. Stockage local indisponible.");
+ }
+}
 async function importFile(file,mode){if(!file)return;const status=$("importstatus");try{if(file.size>24*1024*1024)throw Error("Fichier trop volumineux pour la console locale.");status.textContent="Lecture et validation en cours…";const raw=await file.text();let payload,digest="",duplicates=0;if(mode==="csv"){const parsed=parseCSV(raw);payload=parsed.rows;duplicates=parsed.duplicates;const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(raw));digest=Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,"0")).join("")}else payload=validateGold(JSON.parse(raw));await changeSource(mode,{name:file.name,payload,digest});if($("importstatus"))$("importstatus").textContent="Import terminé."+ (mode==="csv"?" Doublons écartés : "+duplicates+".":"")}catch(e){status.textContent="Import refusé. "+e.message;toast("La source précédente reste active.")}}
-async function fetchGold(){if(!/^https?:$/.test(location.protocol))throw Error("Lancez la console avec Demarrer.cmd pour accéder au cluster.");const res=await fetch("cluster/data/export/dashboard.json",{cache:"no-store"});if(!res.ok)throw Error("Export Gold absent. Exécutez le pipeline puis réessayez.");return validateGold(await res.json())}
-async function followGold(){try{const payload=await fetchGold();await changeSource("gold",{payload});state.live=true;render();toast("Suivi actif · actualisation toutes les 15 secondes.")}catch(e){if($("importstatus"))$("importstatus").textContent=e.message;toast(e.message)}}
-let refreshing=false;setInterval(async()=>{if(!state.live||refreshing)return;refreshing=true;try{const payload=await fetchGold();if(!state.live)return;Object.assign(state,prepare("gold",{payload}));if(!$("detail").open && document.activeElement?.id!=="search")render()}catch(e){if(state.live){state.live=false;render();toast("Suivi interrompu. Dernier instantané conservé. "+e.message)}}finally{refreshing=false}},15000);
+async function fetchGold() {
+ const response = await fetch("cluster/data/export/dashboard.json", {
+  cache:"no-store",
+  signal:AbortSignal.timeout(5000)
+ });
+ if (!response.ok) throw Error("Export Gold indisponible.");
+ return response.json();
+}
+
+let refreshing = false;
+let renderedGoldTime;
+async function refreshGold() {
+ if (!state.followCluster || refreshing) return;
+ const revision = sourceRevision;
+ refreshing = true;
+ try {
+  const payload = await fetchGold();
+  if (revision !== sourceRevision) return;
+  if (state.mode !== "gold" || state.gold.generated_at !== payload?.generated_at) {
+   const next = prepare("gold",{payload});
+   const switching = state.mode !== "gold";
+   Object.assign(state,next,{mode:"gold",filename:""});
+   if (switching) Object.assign(state,{period:"all",type:"all",status:"all",pageNo:0});
+  }
+  state.live = true;
+  $("source").textContent = sourceLabel();
+  const editing = $("detail").open || document.activeElement?.matches("#search, #csvFile, #jsonFile, #status");
+  if (!editing && renderedGoldTime !== state.gold.generated_at) {
+   render();
+   renderedGoldTime = state.gold.generated_at;
+  }
+ } catch {
+  if (revision !== sourceRevision || !state.live) return;
+  state.live = false;
+  $("source").textContent = sourceLabel();
+  toast("Export Gold indisponible. L’actualisation reprendra automatiquement.");
+ } finally {
+  refreshing = false;
+  if (revision !== sourceRevision && state.followCluster) void refreshGold();
+ }
+}
+
+async function followGold() {
+ if (!canFollowCluster) {
+  toast("Ouvrez la console depuis Docker ou avec Demarrer.cmd pour suivre le cluster.");
+  return;
+ }
+ ++sourceRevision;
+ state.followCluster = true;
+ $("source").textContent = sourceLabel();
+ const saving = persist("source",{mode:"cluster"}).catch(()=>{});
+ await refreshGold();
+ await saving;
+ if (state.followCluster) toast(state.live?"Gold est actualisé toutes les 15 secondes.":"En attente de la prochaine publication Gold.");
+}
+if (canFollowCluster) setInterval(refreshGold,15000);
 $("menu").onclick=()=>{let open=$("sidebar").classList.toggle("open");$("menu").setAttribute("aria-expanded",String(open))};
 $("view").onclick=e=>{const b=e.target.closest("[data-page],[data-id]");if(b?.dataset.page)location.hash=b.dataset.page;else if(b?.dataset.id)modal(b.dataset.id)};
 $("detail").onclick=e=>{if(e.target===$("detail"))$("detail").close()};
 window.addEventListener("hashchange",setPage);
-async function boot(){$("sidebar").querySelector(".brand-icon").innerHTML=icon("shield");let saved;try{state.store=await openStorage();state.review=(await readKey("reviews"))||{};saved=await readKey("source")}catch{toast("Stockage navigateur indisponible. Mode session.")}try{await changeSource(saved?.mode||"demo",saved?.data,true)}catch{await changeSource("demo",null,true);toast("Source enregistrée illisible. Démonstration chargée.")}setPage()}
+async function boot() {
+ $("sidebar").querySelector(".brand-icon").innerHTML = icon("shield");
+ let saved;
+ try {
+  state.store = await openStorage();
+  state.review = (await readKey("reviews")) || {};
+  saved = await readKey("source");
+ } catch {
+  toast("Stockage navigateur indisponible. Mode session.");
+ }
+ const automatic = canFollowCluster && (!saved || saved.mode === "cluster" || (saved.mode === "gold" && !saved.data?.name));
+ try {
+  const mode = !saved || saved.mode === "cluster" ? "demo" : saved.mode;
+  await changeSource(mode,saved?.data,true);
+ } catch {
+  await changeSource("demo",null,true);
+  toast("Source enregistrée illisible. Démonstration chargée.");
+ }
+ state.followCluster = automatic;
+ setPage();
+ if (automatic) void refreshGold();
+}
 boot().catch(e=>{$("view").textContent="Impossible d’initialiser FraudShield. Vérifiez la présence des fichiers du dossier model. "+e.message});
 
