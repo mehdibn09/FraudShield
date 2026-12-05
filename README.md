@@ -23,7 +23,11 @@ Le [guide du cluster](cluster/README.md) contient les commandes Docker Compose, 
 
 La chaîne peut aussi traiter un [échantillon reproductible du jeu PaySim de Kaggle](cluster/README.md#charger-un-échantillon-paysim-issu-de-kaggle). La console indique la provenance et le nombre de lignes sélectionnées. La configuration Kaggle utilise un volume Delta et un sujet Kafka dédiés.
 
-Le [résultat du traitement PaySim](dossier/Instantane-PaySim.json) provient du CSV publié sur Kaggle. Airflow a entraîné les deux candidats Spark MLlib et publié **150 000 transactions et 206 alertes** après sélection d’un échantillon sur les **6 362 620 transactions** du fichier d’origine. Cet instantané peut également être importé dans la console hors ligne.
+Le [résultat du traitement PaySim](dossier/Instantane-PaySim.json) provient du CSV publié sur Kaggle. Les **206 alertes** de la console couvrent les **150 000 transactions** de l’échantillon, dont 108 alertes en apprentissage, 48 en validation et 50 en test. Le rejeu Kafka de 16 transactions historiques PaySim a conservé les totaux Gold. La [recette intégrale](cluster/README.md#recette-sur-le-fichier-intégral) utilise un environnement séparé. Cet instantané peut également être importé dans la console hors ligne.
+
+Le [catalogue de gouvernance](cluster/governance/README.md) décrit le lignage OpenMetadata et le déclenchement de la rétention Delta dans Airflow.
+
+Le [relevé de recette PaySim](dossier/Recette-PaySim.json) réunit les compteurs Delta, les mesures du rejeu Kafka, les résultats par modèle et les contrôles de gouvernance. L’[instantané Gold intégral](dossier/Instantane-PaySim-integral.json) contient les agrégats des 6 362 620 transactions. Il s’ouvre dans la console via **Sources de données → Ouvrir un JSON**.
 
 ```mermaid
 flowchart LR

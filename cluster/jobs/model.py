@@ -27,14 +27,26 @@ def measures(predictions, threshold):
     return m
 
 def threshold_for(validation):
-    grid = validation.sparkSession.range(1,100).select((F.col("id")/100).alias("threshold"))
-    marked = validation.select("label","score").crossJoin(F.broadcast(grid))
-    detected = F.col("score") >= F.col("threshold")
-    grouped = marked.groupBy("threshold").agg(
-        F.sum((detected & (F.col("label")==1)).cast("long")).alias("tp"),
-        F.sum(detected.cast("long")).alias("positive"),F.sum("label").alias("frauds"))
-    return grouped.withColumn("f1",2*F.col("tp")/(F.col("frauds")+F.col("positive"))).orderBy(
-        F.desc("f1"),F.desc("threshold")).first()["threshold"]
+    score = F.col("score")
+    base = F.floor(score * 100)
+    # Compare against the actual floating-point thresholds at bucket boundaries.
+    bucket = (F.when(score < base / 100, base - 1)
+        .when(score >= (base + 1) / 100, base + 1).otherwise(base))
+    histogram = validation.groupBy(bucket.alias("bucket")).agg(
+        F.count("*").alias("total"), F.sum("label").alias("frauds")).collect()
+    total_frauds = sum(row.frauds for row in histogram)
+    counts = {row.bucket: (row.total, row.frauds) for row in histogram}
+    positive, true_positive = counts.get(100, (0, 0))
+    results = {}
+    for threshold in range(99, 0, -1):
+        total, frauds = counts.get(threshold, (0, 0))
+        positive += total
+        true_positive += frauds
+        results[threshold] = {"threshold":threshold/100,"alerts":positive,
+            "tp":int(true_positive),"f1":2 * true_positive / (total_frauds + positive)}
+    best = max(results,key=lambda key:(results[key]["f1"],key))
+    neighbors = sorted({max(1,best-5),best,min(99,best+5)})
+    return best/100,[results[key] for key in neighbors]
 
 def train(s):
     provenance = ROOT/"input/source.json"
@@ -43,7 +55,7 @@ def train(s):
     if dataset.get("name"):
         experiment += " | " + dataset["name"]
     mlflow.set_experiment(experiment)
-    data = features(s).where("label IS NOT NULL").cache()
+    data = features(s).where("label IS NOT NULL").select("step","label",*FEATURES).cache()
     steps = [r.step for r in data.select("step").distinct().orderBy("step").collect()]
     if len(steps)<5:
         raise ValueError("Au moins cinq pas horaires distincts sont nécessaires.")
@@ -65,7 +77,7 @@ def train(s):
         with mlflow.start_run(run_name=name) as run:
             model = Pipeline(stages=[assembler,scaler,estimator]).fit(tr)
             validation = scores(model,va).cache()
-            threshold = threshold_for(validation)
+            threshold, sensitivity = threshold_for(validation)
             metrics = measures(validation,threshold)
             validation.unpersist()
             mlflow.log_params({"algorithm":name,"validation_from":v_start,"test_from":t_start,
@@ -78,7 +90,8 @@ def train(s):
             model_path = ROOT/"models"/version
             model.save(str(model_path))
             mlflow.log_artifacts(str(model_path),artifact_path="spark_pipeline")
-            records.append({"algorithm":name,"version":version,"validation":metrics,"threshold":threshold})
+            records.append({"algorithm":name,"version":version,"validation":metrics,
+                            "threshold":threshold,"validation_sensitivity":sensitivity})
             if best is None or metrics["pr_auc"]>best[0]:
                 best = (metrics["pr_auc"],model,version,threshold,name)
     _,model,version,threshold,name = best

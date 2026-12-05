@@ -1,0 +1,397 @@
+{
+  "sample": {
+    "provenance": {
+      "name": "PaySim · Kaggle",
+      "url": "https://www.kaggle.com/datasets/ealaxi/paysim1",
+      "source_file": "PS_20174392719_1491204439457_log.csv",
+      "archive_sha256": "f7eef9ffad5cfa64a034143a5c9b30491d189420b273d5ad5723ca40b596613d",
+      "source_rows": 6362620,
+      "input_rows": 150000,
+      "fraud_rows": 205,
+      "selection": "Échantillon aléatoire uniforme sur tout le fichier, graine 712",
+      "chronological_splits": [
+        {
+          "transactions": 141086,
+          "frauds": 105
+        },
+        {
+          "transactions": 4706,
+          "frauds": 47
+        },
+        {
+          "transactions": 4208,
+          "frauds": 53
+        }
+      ]
+    },
+    "kpis": {
+      "transactions": 150000,
+      "alerts": 206,
+      "suspicion_rate": 0.0013733333333333334,
+      "suspicious_amount": 325644263.46
+    },
+    "cohorts": {
+      "test": {
+        "transactions": 4208,
+        "alerts": 50,
+        "labeled_frauds": 53
+      },
+      "validation": {
+        "transactions": 4706,
+        "alerts": 48,
+        "labeled_frauds": 47
+      },
+      "train": {
+        "transactions": 141086,
+        "alerts": 108,
+        "labeled_frauds": 105
+      }
+    },
+    "same_sender_history_audit": {
+      "totals": {
+        "transactions": 150000,
+        "prior_same_sender_earlier_hour": 4,
+        "unique_senders": 149996
+      },
+      "cohorts": {
+        "train": {
+          "transactions": 141086,
+          "frauds": 105,
+          "prior_same_sender_earlier_hour": 4
+        },
+        "validation": {
+          "transactions": 4706,
+          "frauds": 47,
+          "prior_same_sender_earlier_hour": 0
+        },
+        "test": {
+          "transactions": 4208,
+          "frauds": 53,
+          "prior_same_sender_earlier_hour": 0
+        }
+      }
+    },
+    "model": {
+      "model_version": "4e926cad320845ee89c90de2c0065ea6",
+      "algorithm": "random_forest",
+      "threshold": 0.71,
+      "metrics": {
+        "tp": 50,
+        "fp": 0,
+        "tn": 4155,
+        "fn": 3,
+        "accuracy": 0.999287072243346,
+        "precision": 1.0,
+        "recall": 0.9433962264150944,
+        "f1": 0.970873786407767,
+        "pr_auc": 0.9724837007855875,
+        "roc_auc": 0.9987285153145788
+      },
+      "validation_from": 408,
+      "test_from": 566,
+      "candidates": [
+        {
+          "algorithm": "logistic",
+          "version": "3403c1e0b9fa45b1bb5ec78f89e48594",
+          "validation": {
+            "tp": 28,
+            "fp": 55,
+            "tn": 4604,
+            "fn": 19,
+            "accuracy": 0.9842753931151721,
+            "precision": 0.3373493975903614,
+            "recall": 0.5957446808510638,
+            "f1": 0.4307692307692308,
+            "pr_auc": 0.4054407133201365,
+            "roc_auc": 0.9734510647431418
+          },
+          "threshold": 0.82
+        },
+        {
+          "algorithm": "random_forest",
+          "version": "4e926cad320845ee89c90de2c0065ea6",
+          "validation": {
+            "tp": 47,
+            "fp": 1,
+            "tn": 4658,
+            "fn": 0,
+            "accuracy": 0.9997875053123672,
+            "precision": 0.9791666666666666,
+            "recall": 1.0,
+            "f1": 0.9894736842105263,
+            "pr_auc": 0.9976649888476753,
+            "roc_auc": 0.9999771661346377
+          },
+          "threshold": 0.71
+        }
+      ]
+    },
+    "positive_training_weight": 1342.6761904761904
+  },
+  "kafka_sample_replay": {
+    "topic": "fraudshield.paysim.transactions",
+    "stream": {
+      "seconds": 260.651096678,
+      "rows": 16,
+      "lag": 0,
+      "updated": 1796466616.3996544
+    },
+    "gold_before_and_after": {
+      "transactions": 150000,
+      "alerts": 206
+    }
+  },
+  "full_run": {
+    "provenance": {
+      "name": "PaySim · Kaggle (intégral)",
+      "url": "https://www.kaggle.com/datasets/ealaxi/paysim1",
+      "source_rows": 6362620,
+      "input_rows": 6362620,
+      "source_file": "PS_20174392719_1491204439457_log.csv",
+      "archive_sha256": "f7eef9ffad5cfa64a034143a5c9b30491d189420b273d5ad5723ca40b596613d",
+      "selection": "Fichier intégral"
+    },
+    "loading": {
+      "bronze": [
+        {
+          "operation": "WRITE",
+          "operationMetrics": {
+            "numFiles": "4",
+            "numOutputRows": "6362620",
+            "numOutputBytes": "324069757"
+          }
+        }
+      ],
+      "silver": [
+        {
+          "operation": "WRITE",
+          "operationMetrics": {
+            "numFiles": "32",
+            "numOutputRows": "6362620",
+            "numOutputBytes": "1383420268"
+          }
+        }
+      ],
+      "quarantine": [
+        {
+          "operation": "WRITE",
+          "operationMetrics": {
+            "numFiles": "1",
+            "numOutputRows": "0",
+            "numOutputBytes": "393"
+          }
+        }
+      ],
+      "gold": [
+        {
+          "operation": "WRITE",
+          "operationMetrics": {
+            "numFiles": "32",
+            "numOutputRows": "6362620",
+            "numOutputBytes": "475083228"
+          }
+        }
+      ],
+      "cube": [
+        {
+          "operation": "WRITE",
+          "operationMetrics": {
+            "numFiles": "32",
+            "numOutputRows": "3478",
+            "numOutputBytes": "107585"
+          }
+        }
+      ],
+      "quality": {
+        "success": true,
+        "statistics": {
+          "evaluated_expectations": 4,
+          "successful_expectations": 4,
+          "unsuccessful_expectations": 0,
+          "success_percent": 100.0
+        }
+      }
+    },
+    "seconds_per_successful_phase": {
+      "ingest": 1015.5,
+      "fit": 470.6,
+      "publish": 212.9
+    },
+    "spark_master": "local[2]",
+    "docker_vm_memory_mib": 7875,
+    "first_attempt": "Bronze committed, Silver interrupted by a native memory error. Timed ingestion resumed from committed Bronze.",
+    "kpis": {
+      "transactions": 6362620,
+      "alerts": 8626,
+      "suspicion_rate": 0.001355730815293071,
+      "suspicious_amount": 12378513728.43
+    },
+    "independent_test": {
+      "tp": 1645,
+      "fp": 11,
+      "tn": 121915,
+      "fn": 9,
+      "accuracy": 0.9998381615148082,
+      "precision": 0.9933574879227053,
+      "recall": 0.9945586457073761,
+      "f1": 0.9939577039274925,
+      "pr_auc": 0.9975544001868564,
+      "roc_auc": 0.9999518559446557
+    },
+    "model": {
+      "algorithm": "random_forest",
+      "threshold": 0.83,
+      "candidates": [
+        {
+          "algorithm": "logistic",
+          "version": "31e19d8f503846d99a894fd8dfd7fb66",
+          "validation": {
+            "tp": 660,
+            "fp": 784,
+            "tn": 225767,
+            "fn": 892,
+            "accuracy": 0.9926524420985257,
+            "precision": 0.45706371191135736,
+            "recall": 0.4252577319587629,
+            "f1": 0.44058744993324434,
+            "pr_auc": 0.44803992544722027,
+            "roc_auc": 0.9781451843163873
+          },
+          "threshold": 0.86,
+          "validation_sensitivity": [
+            {
+              "threshold": 0.81,
+              "alerts": 3293,
+              "tp": 934,
+              "f1": 0.38555211558307534
+            },
+            {
+              "threshold": 0.86,
+              "alerts": 1444,
+              "tp": 660,
+              "f1": 0.44058744993324434
+            },
+            {
+              "threshold": 0.91,
+              "alerts": 452,
+              "tp": 353,
+              "f1": 0.3522954091816367
+            }
+          ]
+        },
+        {
+          "algorithm": "random_forest",
+          "version": "419ff93dfb95447397bcdd23427e57b3",
+          "validation": {
+            "tp": 1550,
+            "fp": 14,
+            "tn": 226537,
+            "fn": 2,
+            "accuracy": 0.9999298562491507,
+            "precision": 0.9910485933503836,
+            "recall": 0.9987113402061856,
+            "f1": 0.9948652118100129,
+            "pr_auc": 0.9982980264064722,
+            "roc_auc": 0.9999858094467885
+          },
+          "threshold": 0.83,
+          "validation_sensitivity": [
+            {
+              "threshold": 0.78,
+              "alerts": 1605,
+              "tp": 1550,
+              "f1": 0.9819448843839088
+            },
+            {
+              "threshold": 0.83,
+              "alerts": 1564,
+              "tp": 1550,
+              "f1": 0.9948652118100129
+            },
+            {
+              "threshold": 0.88,
+              "alerts": 1373,
+              "tp": 1372,
+              "f1": 0.9381196581196581
+            }
+          ]
+        }
+      ],
+      "validation_from": 446,
+      "test_from": 595
+    },
+    "cohorts": {
+      "train": {
+        "transactions": 6010937,
+        "alerts": 5406,
+        "labeled_frauds": 5007
+      },
+      "test": {
+        "transactions": 123580,
+        "alerts": 1656,
+        "labeled_frauds": 1654
+      },
+      "validation": {
+        "transactions": 228103,
+        "alerts": 1564,
+        "labeled_frauds": 1552
+      }
+    },
+    "labeled_frauds": 8213,
+    "positive_training_weight": 1199.5066906331137
+  },
+  "governance": {
+    "catalogue": {
+      "version": "1.12.15",
+      "assets": 6,
+      "lineage_edges": 5,
+      "gold_lineage_api_verified": true
+    },
+    "retention_simulation": {
+      "mode": "dry-run",
+      "retention_hours": 720,
+      "quarantine_days": 90,
+      "tables": {
+        "bronze": {
+          "result_rows": 0
+        },
+        "silver": {
+          "result_rows": 0
+        },
+        "quarantine": {
+          "result_rows": 0
+        },
+        "gold": {
+          "result_rows": 0
+        },
+        "cube": {
+          "result_rows": 0
+        }
+      }
+    },
+    "retention_apply": {
+      "mode": "apply",
+      "retention_hours": 720,
+      "quarantine_days": 90,
+      "tables": {
+        "bronze": {
+          "result_rows": 1
+        },
+        "silver": {
+          "result_rows": 1
+        },
+        "quarantine": {
+          "result_rows": 1
+        },
+        "gold": {
+          "result_rows": 1
+        },
+        "cube": {
+          "result_rows": 1
+        }
+      },
+      "legacy_quarantine_rows": 0,
+      "expired_quarantine_rows": 0
+    }
+  }
+}

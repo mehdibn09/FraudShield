@@ -1,0 +1,16 @@
+services:
+  postgresql:
+    ports: !reset []
+  elasticsearch:
+    ports: !reset []
+    environment:
+      ES_JAVA_OPTS: -Xms512m -Xmx512m
+  execute-migrate-all:
+    environment:
+      PIPELINE_SERVICE_CLIENT_ENABLED: "false"
+  openmetadata-server:
+    ports: !override
+      - "127.0.0.1:8585:8585"
+    environment:
+      PIPELINE_SERVICE_CLIENT_ENABLED: "false"
+      AUTHENTICATION_ENABLE_SELF_SIGNUP: "false"

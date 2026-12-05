@@ -13,6 +13,62 @@
     "pr_auc": 0.9724837007855875,
     "roc_auc": 0.9987285153145788
   },
+  "algorithm": "random_forest",
+  "validation_from": 408,
+  "test_from": 566,
+  "candidates": [
+    {
+      "algorithm": "logistic",
+      "version": "3403c1e0b9fa45b1bb5ec78f89e48594",
+      "validation": {
+        "tp": 28,
+        "fp": 55,
+        "tn": 4604,
+        "fn": 19,
+        "accuracy": 0.9842753931151721,
+        "precision": 0.3373493975903614,
+        "recall": 0.5957446808510638,
+        "f1": 0.4307692307692308,
+        "pr_auc": 0.4054407133201365,
+        "roc_auc": 0.9734510647431418
+      },
+      "threshold": 0.82
+    },
+    {
+      "algorithm": "random_forest",
+      "version": "4e926cad320845ee89c90de2c0065ea6",
+      "validation": {
+        "tp": 47,
+        "fp": 1,
+        "tn": 4658,
+        "fn": 0,
+        "accuracy": 0.9997875053123672,
+        "precision": 0.9791666666666666,
+        "recall": 1.0,
+        "f1": 0.9894736842105263,
+        "pr_auc": 0.9976649888476753,
+        "roc_auc": 0.9999771661346377
+      },
+      "threshold": 0.71
+    }
+  ],
+  "cohorts": {
+    "test": {
+      "transactions": 4208,
+      "alerts": 50,
+      "labeled_frauds": 53
+    },
+    "validation": {
+      "transactions": 4706,
+      "alerts": 48,
+      "labeled_frauds": 47
+    },
+    "train": {
+      "transactions": 141086,
+      "alerts": 108,
+      "labeled_frauds": 105
+    }
+  },
   "dataset": {
     "name": "PaySim · Kaggle",
     "url": "https://www.kaggle.com/datasets/ealaxi/paysim1",
@@ -37,7 +93,7 @@
       }
     ]
   },
-  "generated_at": "2026-12-04T19:26:19.024420+00:00",
+  "generated_at": "2026-12-05T10:52:00.775344+00:00",
   "kpis": {
     "transactions": 150000,
     "alerts": 206,

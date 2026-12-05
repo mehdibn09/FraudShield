@@ -35,6 +35,12 @@ FRAUDSHIELD_LAKE_VOLUME=fraudshield-academic_paysim_lake
 
 Relancer le projet Docker Compose, puis déclencher le DAG `fraudshield_lambda`. Le moteur entraîne les modèles sur l’historique configuré. La console affiche **PaySim · Kaggle** et la taille de l’échantillon dès la première publication. Les données et les secrets restent dans l’installation locale. En mode PaySim, le script de rejeu utilise `data/paysim/input/replay-paysim.csv`.
 
+## Recette sur le fichier intégral
+
+Exécuter `powershell -NoProfile -ExecutionPolicy Bypass -File .\Test-PaySim-Integral.ps1` depuis ce dossier, avec l’archive Kaggle dans `data/paysim-kaggle.zip`. Le script extrait l’intégralité, puis lance successivement l’ingestion, l’entraînement et la publication dans **fraudshield-full**. Le volume, PostgreSQL et MLflow de recette disposent de leurs propres données. Les durées par phase et l’export Gold sont enregistrés sous `data/recette-integrale`. Le lot batch intégral est indépendant du rejeu Kafka vérifié sur l’échantillon. Spark s’exécute en mode `local[2]` sur ce poste.
+
+Pour mettre en place le [catalogue OpenMetadata et la rétention Delta](governance/README.md), utiliser les commandes du dossier de gouvernance.
+
 | Service | Adresse locale | Utilisation |
 | --- | --- | --- |
 | Airflow | http://127.0.0.1:18080 | DAG `fraudshield_lambda` |
@@ -47,7 +53,7 @@ Pour Airflow, Grafana et Superset, ouvrir localement `.env` pour retrouver le mo
 
 ## Démonstration et critères d’acceptation
 
-1. Ouvrir Airflow et déclencher le DAG `fraudshield_lambda`. Si une exécution se déroule déjà, suivre son état. Les trois tâches chargent l’historique, entraînent les candidats et publient Gold. Examiner les journaux Airflow et `docker compose logs engine` en cas d’échec.
+1. Ouvrir Airflow et déclencher le DAG `fraudshield_lambda`. Si une exécution se déroule déjà, suivre son état. Les quatre tâches chargent l’historique, entraînent les candidats, publient Gold et appliquent la politique de maintenance configurée. Airflow conserve ses métadonnées dans la base PostgreSQL `airflow`. Examiner les journaux Airflow et `docker compose logs engine` en cas d’échec.
 2. Vérifier l’existence de `data/export/dashboard.json` et ouvrir cet instantané dans la console. Relever les volumes du cube et les métriques MLlib de cette exécution.
 3. Ajouter 100 lignes historiques au fichier suivi par Kafka Connect. Le script les espace pour simuler une arrivée progressive.
 

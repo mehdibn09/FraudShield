@@ -1,0 +1,8 @@
+services:
+  mlflow:
+    ports: !reset []
+  engine:
+    environment:
+      FRAUDSHIELD_SPARK_MEMORY: 2g
+      FRAUDSHIELD_SHUFFLE_PARTITIONS: "32"
+      FRAUDSHIELD_SCAN_PARTITION_BYTES: "33554432"

@@ -7,6 +7,43 @@ from lake import ROOT, atomic_json, batch, ingest, spark_session, writer_lock
 from model import predict, train
 from serve_gold import publish
 from pyspark.sql import functions as F
+from delta.tables import DeltaTable
+
+def maintain_delta(s):
+    mode = os.getenv("FRAUDSHIELD_RETENTION_MODE","dry-run")
+    if mode not in {"dry-run","apply"}:
+        raise ValueError("Mode de rétention inconnu")
+    s.conf.set("spark.sql.sources.parallelPartitionDiscovery.parallelism","16")
+    report = {"mode":mode,"retention_hours":720,"quarantine_days":90,"tables":{}}
+    for name in ("bronze","silver","quarantine","gold","cube"):
+        path = str(ROOT/name)
+        if not DeltaTable.isDeltaTable(s,path):
+            continue
+        table = DeltaTable.forPath(s,path)
+        if name == "quarantine":
+            has_timestamp = "ingested_at" in table.toDF().columns
+            if not has_timestamp and mode == "apply":
+                s.sql(f"ALTER TABLE delta.`{path}` ADD COLUMNS (ingested_at TIMESTAMP)")
+                table = DeltaTable.forPath(s,path)
+                has_timestamp = True
+            if has_timestamp:
+                missing_timestamp = F.col("ingested_at").isNull()
+                expired = F.col("ingested_at") < F.current_timestamp() - F.expr("INTERVAL 90 DAYS")
+                report["legacy_quarantine_rows"] = table.toDF().where(missing_timestamp).count()
+                report["expired_quarantine_rows"] = table.toDF().where(expired).count()
+                if mode == "apply":
+                    if report["legacy_quarantine_rows"]:
+                        table.update(missing_timestamp,{"ingested_at":F.current_timestamp()})
+                    if report["expired_quarantine_rows"]:
+                        table.delete(expired)
+            else:
+                report["legacy_quarantine_rows"] = table.toDF().count()
+                report["expired_quarantine_rows"] = 0
+        statement = f"VACUUM delta.`{path}` RETAIN 720 HOURS"
+        if mode == "dry-run":
+            statement += " DRY RUN"
+        report["tables"][name] = {"result_rows":s.sql(statement).count()}
+    atomic_json(ROOT/"monitor/retention.json",report)
 
 def stream(s):
     from kafka import KafkaConsumer, TopicPartition
@@ -51,6 +88,8 @@ if __name__=="__main__":
                     train(s)
                 elif action=="publish":
                     publish(s,predict(s))
+                elif action=="retention":
+                    maintain_delta(s)
                 else:
                     raise ValueError(action)
     finally:

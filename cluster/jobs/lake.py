@@ -21,7 +21,9 @@ def spark_session():
         .master(os.getenv("SPARK_MASTER","local[2]"))
         .config("spark.sql.extensions","io.delta.sql.DeltaSparkSessionExtension")
         .config("spark.sql.catalog.spark_catalog","org.apache.spark.sql.delta.catalog.DeltaCatalog")
-        .config("spark.sql.shuffle.partitions","4")
+        .config("spark.sql.shuffle.partitions",os.getenv("FRAUDSHIELD_SHUFFLE_PARTITIONS","4"))
+        .config("spark.sql.files.maxPartitionBytes",os.getenv("FRAUDSHIELD_SCAN_PARTITION_BYTES","134217728"))
+        .config("spark.driver.memory",os.getenv("FRAUDSHIELD_SPARK_MEMORY","1g"))
         .config("spark.databricks.delta.snapshotPartitions","2")
         .config("spark.sql.session.timeZone","UTC")
         .config("spark.jars.repositories","https://repo.maven.apache.org/maven2")
@@ -69,11 +71,14 @@ def qualify(df):
     if not result.success:
         raise ValueError("Great Expectations a refusé le lot proposé à Silver.")
 
-def ingest(s, raw, source, batch_id):
+def ingest(s, raw, source, batch_id, *, use_bronze=False):
     # Separate deliveries remain auditable; output identity is independent of channel.
-    bronze = (raw.withColumn("source",F.lit(source)).withColumn("ingested_at",F.current_timestamp()))
-    (bronze.write.format("delta").mode("append").option("txnAppId",source)
-        .option("txnVersion",batch_id).save(str(ROOT/"bronze")))
+    if raw is not None:
+        bronze = raw.withColumn("source",F.lit(source)).withColumn("ingested_at",F.current_timestamp())
+        (bronze.write.format("delta").mode("append").option("txnAppId",source)
+            .option("txnVersion",batch_id).save(str(ROOT/"bronze")))
+    if use_bronze:
+        raw = table(s,"bronze").where(F.col("source")==source).select("raw")
     parsed = raw.select("raw",F.from_csv("raw",SCHEMA).alias("p")).select("raw","p.*")
     clean = parsed.withColumn("step",F.col("step").cast("int"))
     for c in MONEY:
@@ -86,9 +91,10 @@ def ingest(s, raw, source, batch_id):
     for c in ("nameOrig","nameDest"):
         valid = valid & (F.length(F.trim(c))>0)
     valid = F.coalesce(valid,F.lit(False))
-    bad = clean.where(~valid).select("raw").withColumn("source",F.lit(source))
+    bad = (clean.where(~valid).select("raw").withColumn("source",F.lit(source))
+           .withColumn("ingested_at",F.current_timestamp()))
     (bad.write.format("delta").mode("append").option("txnAppId",source)
-      .option("txnVersion",batch_id).save(str(ROOT/"quarantine")))
+      .option("txnVersion",batch_id).option("mergeSchema","true").save(str(ROOT/"quarantine")))
     salt = os.environ["PSEUDONYM_KEY"]
     clean = (clean.where(valid)
         .withColumn("id",F.sha2(F.to_json(F.struct(*COLUMNS[:-2])),256))
@@ -97,11 +103,12 @@ def ingest(s, raw, source, batch_id):
         .withColumn("label",F.col("isFraud").cast("double"))
         .select("id","step","type",*MONEY,"sender","recipient","label"))
     # Prefer a known label if repeated in a delivery; conflicting labels fail closed.
-    conflicts = clean.groupBy("id").agg(F.countDistinct("label").alias("n")).where("n>1")
-    if conflicts.take(1):
-        raise ValueError("Étiquettes contradictoires dans le lot")
-    clean = clean.groupBy(*[c for c in clean.columns if c!="label"]).agg(F.max("label").alias("label")).cache()
+    grouped = clean.groupBy(*[c for c in clean.columns if c!="label"]).agg(
+        F.min("label").alias("min_label"),F.max("label").alias("label")).cache()
     try:
+        if grouped.where(F.col("min_label") != F.col("label")).take(1):
+            raise ValueError("Étiquettes contradictoires dans le lot")
+        clean = grouped.drop("min_label")
         if not clean.take(1):
             return
         qualify(clean)
@@ -116,15 +123,20 @@ def ingest(s, raw, source, batch_id):
                 .whenMatchedUpdate(condition="t.label IS NULL AND s.label IS NOT NULL",set={"label":"s.label"})
                 .whenNotMatchedInsertAll().execute())
     finally:
-        clean.unpersist()
+        grouped.unpersist()
 
 def batch(s):
     source = ROOT/"input/history.csv"
     with source.open("rb") as stream:
         signature = hashlib.file_digest(stream,"sha256").hexdigest()
-    raw = s.read.text(str(source)).select(F.col("value").alias("raw")).where(~F.col("raw").startswith("step,"))
-    raw = raw.withColumn("partition",F.lit(None).cast("int")).withColumn("offset",F.lit(None).cast("long"))
-    ingest(s,raw,"csv:"+signature,0)
+    provenance = "csv:"+signature
+    stored = DeltaTable.isDeltaTable(s,str(ROOT/"bronze")) and bool(
+        table(s,"bronze").where(F.col("source")==provenance).take(1))
+    raw = None
+    if not stored:
+        raw = s.read.text(str(source)).select(F.col("value").alias("raw")).where(~F.col("raw").startswith("step,"))
+        raw = raw.withColumn("partition",F.lit(None).cast("int")).withColumn("offset",F.lit(None).cast("long"))
+    ingest(s,raw,provenance,0,use_bronze=True)
 
 FEATURES = ["log_amount","ratio","prior_count","prior_mean_log","deviation","hour_sin","hour_cos"] + ["is_"+t for t in TYPES]
 

@@ -1,4 +1,4 @@
-"""API interne limitée à trois tâches connues. Airflow suit chaque exécution jusqu’à la fin."""
+"""API interne des quatre tâches Airflow et de suivi de leur exécution."""
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
@@ -64,7 +64,7 @@ class Handler(BaseHTTPRequestHandler):
         self.reply(200 if run else 404,run or {"error":"Exécution inconnue"})
     def do_POST(self):
         name=self.path.removeprefix("/tasks/")
-        if name not in {"ingest","fit","publish"}:
+        if name not in {"ingest","fit","publish","retention"}:
             return self.reply(404,{"error":"Tâche inconnue"})
         with guard:
             if any(r["state"]=="running" for r in runs.values()):

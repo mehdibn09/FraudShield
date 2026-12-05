@@ -24,5 +24,6 @@ def fraudshield():
     ingest=execute.override(task_id="bronze_qualite_silver")("ingest")
     fit=execute.override(task_id="features_selection_mlflow")("fit")
     serve=execute.override(task_id="reconciliation_cube_restitution")("publish")
-    ingest >> fit >> serve
+    retention=execute.override(task_id="maintenance_delta")("retention")
+    ingest >> fit >> serve >> retention
 fraudshield()

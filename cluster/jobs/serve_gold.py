@@ -48,6 +48,16 @@ def publish(s,manifest):
     def compact(row,dim):
         return {key:row[key] for key in (dim,"transactions","alerts")}
     doc = {k:manifest[k] for k in ("model_version","threshold","metrics")}
+    v_start, t_start = manifest["validation_from"], manifest["test_from"]
+    doc.update(algorithm=manifest["algorithm"], validation_from=v_start, test_from=t_start,
+               candidates=manifest["candidates"])
+    cohort = (F.when(F.col("label").isNull(),F.lit("unlabeled"))
+        .when(F.col("step") < v_start,F.lit("train"))
+        .when(F.col("step") < t_start,F.lit("validation")).otherwise(F.lit("test")))
+    doc["cohorts"] = {row.cohort:{"transactions":row.transactions,"alerts":row.alerts,
+        "labeled_frauds":row.labeled_frauds} for row in scored.groupBy(cohort.alias("cohort")).agg(
+            F.count("*").alias("transactions"),F.sum("alert").alias("alerts"),
+            F.sum("label").cast("long").alias("labeled_frauds")).collect()}
     provenance = ROOT/"input/source.json"
     if provenance.is_file():
         doc["dataset"] = json.loads(provenance.read_text(encoding="utf-8"))

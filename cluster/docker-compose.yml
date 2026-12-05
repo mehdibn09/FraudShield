@@ -10,6 +10,7 @@ x-engine: &engine
     FRAUDSHIELD_KAFKA_TOPIC: ${FRAUDSHIELD_KAFKA_TOPIC:-fraudshield.transactions}
     FRAUDSHIELD_REPLAY_FILE: ${FRAUDSHIELD_REPLAY_FILE:-replay.csv}
     FRAUDSHIELD_REQUIRE_INPUT: ${FRAUDSHIELD_REQUIRE_INPUT:-0}
+    FRAUDSHIELD_RETENTION_MODE: ${FRAUDSHIELD_RETENTION_MODE:-apply}
     OPENBLAS_NUM_THREADS: "1"
     OMP_NUM_THREADS: "1"
     GE_USAGE_STATS: "false"
@@ -126,11 +127,19 @@ services:
     command: ["python","jobs/run.py","stream"]
     restart: on-failure
   airflow-init:
-    image: apache/airflow:2.9.3
-    user: "0:0"
+    image: postgres:16
+    depends_on:
+      warehouse: {condition: service_healthy}
+    environment:
+      PGHOST: warehouse
+      PGUSER: fraudshield
+      PGPASSWORD: ${DB_PASSWORD}
     entrypoint: ["/bin/sh", "-ec"]
-    command: ["chown 50000:0 /opt/airflow/state && chmod 0770 /opt/airflow/state"]
-    volumes: [airflow:/opt/airflow/state]
+    command:
+      - |
+        if [ "$$(psql -X -d postgres -Atc "SELECT 1 FROM pg_database WHERE datname = 'airflow'")" != "1" ]; then
+          createdb airflow
+        fi
   airflow:
     image: apache/airflow:2.9.3
     depends_on:
@@ -138,14 +147,16 @@ services:
       airflow-init: {condition: service_completed_successfully}
     environment:
       AIRFLOW__CORE__LOAD_EXAMPLES: "false"
-      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__PARALLELISM: "2"
       AIRFLOW__WEBSERVER__WORKERS: "1"
+      AIRFLOW__WEBSERVER__WEB_SERVER_MASTER_TIMEOUT: "300"
+      AIRFLOW__WEBSERVER__WEB_SERVER_WORKER_TIMEOUT: "180"
       AIRFLOW__SCHEDULER__PARSING_PROCESSES: "1"
-      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////opt/airflow/state/airflow.db
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://fraudshield:${DB_PASSWORD}@warehouse:5432/airflow
       ADMIN_PASSWORD: ${ADMIN_PASSWORD}
     user: "50000:0"
     volumes:
-      - airflow:/opt/airflow/state
       - ./dags:/opt/airflow/dags:ro
     command:
       - bash
@@ -158,6 +169,7 @@ services:
         airflow scheduler &
         exec airflow webserver
     ports: ["127.0.0.1:18080:8080"]
+    restart: unless-stopped
   prometheus:
     image: prom/prometheus:v2.54.1
     volumes: [./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro,prometheus:/prometheus]
