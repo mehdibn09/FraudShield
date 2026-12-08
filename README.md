@@ -1,77 +1,110 @@
 # FraudShield
 
-Plateforme décisionnelle de détection des fraudes sur transactions financières synthétiques. Le projet comporte une console d’analyse autonome, une chaîne distribuée et un dossier de soutenance.
+FraudShield est une plateforme décisionnelle pour détecter et examiner des transactions suspectes. Elle combine un traitement historique avec un flux Kafka, entraîne deux modèles Spark MLlib et publie les scores et les indicateurs dans une console web.
 
-## Ouvrir la démonstration
+**Projet de fin de module · Processus décisionnel Big Data**
 
-1. Extraire toute l’archive dans un dossier local.
-2. Ouvrir `index.html` dans Edge, Chrome ou Firefox. La démonstration fonctionne hors ligne et démarre avec 2 016 transactions synthétiques indépendantes de l’évaluation.
-3. Examiner une alerte et modifier sa décision de revue. Filtrer les transactions par période de simulation, type ou identifiant, puis exporter la sélection.
-4. Ouvrir **Sources de données** pour importer un CSV au schéma PaySim ou un instantané Gold. Le modèle local traite jusqu’à 50 000 lignes par fichier. L’export Gold contient les agrégats et les dernières alertes détaillées.
+Mehdi Benjelloun et Oussama Kamil
 
-Sous Windows, `Demarrer.cmd` lance la console en loopback lorsque Node.js est disponible. Avec ce serveur, **Sources de données → Suivre le cluster** actualise toutes les 15 secondes l’instantané produit par la pile Docker. Les données importées et les décisions locales sont stockées par le navigateur pour l’origine courante. Pour retrouver ses revues, ouvrir la console avec la même adresse.
+[Prise en main](#prise-en-main) · [Fonctionnalités](#fonctionnalités) · [Architecture](#architecture) · [Résultats PaySim](#résultats-paysim) · [Dossier de soutenance](#dossier-de-soutenance)
 
-Depuis le serveur web local, la console utilise par défaut la publication Gold dès qu’elle est disponible. Elle affiche les données de démonstration pendant l’attente et respecte un choix manuel de source. Utiliser **Suivre le cluster** pour revenir à l’actualisation automatique après un import ou un passage en démonstration.
+![Vue d’ensemble FraudShield avec 150 000 transactions PaySim et 206 alertes](docs/screenshots/tableau-de-bord.png)
 
-## Retrouver la console dans Docker Desktop
+*Console FraudShield après import de l’instantané Gold de l’échantillon PaySim fourni dans le dépôt.*
 
-À la racine du projet, lancer `docker compose up -d` pour créer le projet **fraudshield**. Dans **Containers**, développer **fraudshield**, puis cliquer sur le port **8765** du service **console**. Le fichier `Ouvrir-FraudShield.url` ouvre la même adresse. Si le projet est arrêté, le bouton ▶ de Docker Desktop le redémarre. Docker relance le conteneur au redémarrage du moteur si vous l’avez laissé tourner.
+## Prise en main
 
-## Exécuter la chaîne distribuée
+**Démonstration immédiate.** Clonez le dépôt et ouvrez `index.html` dans un navigateur récent. La console démarre avec un jeu de démonstration intégré.
 
-Le [guide du cluster](cluster/README.md) contient les commandes Docker Compose, les adresses des services et le protocole de démonstration. Le fichier [docker-compose.yml](cluster/docker-compose.yml) est situé dans ce même dossier.
+```bash
+git clone https://github.com/mehdibn09/FraudShield.git
+cd FraudShield
+```
 
-La chaîne peut aussi traiter un [échantillon reproductible du jeu PaySim de Kaggle](cluster/README.md#charger-un-échantillon-paysim-issu-de-kaggle). La console indique la provenance et le nombre de lignes sélectionnées. La configuration Kaggle utilise un volume Delta et un sujet Kafka dédiés.
+**Console sous Docker.** Avec Docker Desktop en mode conteneurs Linux, lancez la commande suivante à la racine du dépôt. Ouvrez ensuite [la console locale](http://127.0.0.1:8765/). Sous Windows, `Demarrer.cmd` lance aussi la console si Node.js est installé.
 
-Le [résultat du traitement PaySim](dossier/Instantane-PaySim.json) provient du CSV publié sur Kaggle. Les **206 alertes** de la console couvrent les **150 000 transactions** de l’échantillon, dont 108 alertes en apprentissage, 48 en validation et 50 en test. Le rejeu Kafka de 16 transactions historiques PaySim a conservé les totaux Gold. La [recette intégrale](cluster/README.md#recette-sur-le-fichier-intégral) utilise un environnement séparé. Cet instantané peut également être importé dans la console hors ligne.
+```bash
+docker compose up -d
+```
 
-Le [catalogue de gouvernance](cluster/governance/README.md) décrit le lignage OpenMetadata et le déclenchement de la rétention Delta dans Airflow.
+**Explorer PaySim sans lancer Spark.** Dans **Sources de données → Ouvrir un JSON**, importez l’[échantillon Gold](dossier/Instantane-PaySim.json) ou l’[instantané Gold intégral](dossier/Instantane-PaySim-integral.json). Les totaux de l’instantané intégral couvrent **6 362 620 transactions**. Le détail Gold se limite aux dernières alertes exportées.
 
-Le [relevé de recette PaySim](dossier/Recette-PaySim.json) réunit les compteurs Delta, les mesures du rejeu Kafka, les résultats par modèle et les contrôles de gouvernance. L’[instantané Gold intégral](dossier/Instantane-PaySim-integral.json) contient les agrégats des 6 362 620 transactions. Il s’ouvre dans la console via **Sources de données → Ouvrir un JSON**.
+**Lancer le pipeline.** Dans PowerShell sous Windows, depuis la racine du dépôt.
+
+```powershell
+Set-Location cluster
+powershell -NoProfile -ExecutionPolicy Bypass -File .\init.ps1
+docker compose up -d --build
+```
+
+Ouvrez [Airflow](http://127.0.0.1:18080/), puis déclenchez le DAG `fraudshield_lambda`. Retrouvez le mot de passe du compte `admin` dans la variable `ADMIN_PASSWORD` du fichier `cluster/.env` généré par l’initialisation. Une fois Gold publié, utilisez **Sources de données → Suivre le cluster** dans la console lancée sous Docker ou via Node.js. Le [guide du cluster](cluster/README.md) décrit les prérequis, le téléchargement de PaySim, la configuration Kafka et le traitement intégral.
+
+## Fonctionnalités
+
+| Écran ou service | Utilisation |
+| --- | --- |
+| **Vue d’ensemble** | Suivre le volume, le nombre d’alertes, le taux de suspicion, les montants et leur évolution par période ou type d’opération. |
+| **Alertes et transactions** | Rechercher une opération, consulter son score, qualifier une alerte et exporter les résultats en CSV. Les décisions de revue sont enregistrées dans le navigateur. |
+| **Évaluation du modèle** | Consulter la matrice de confusion, comparer les modèles sur validation et distinguer les alertes d’apprentissage, de validation et de test. |
+| **Sources de données** | Charger un CSV au schéma PaySim (jusqu’à 50 000 lignes dans la console), importer un instantané Gold ou suivre les publications du cluster. |
+| **Exploitation et gouvernance** | Orchestrer les traitements dans Airflow, comparer les expériences dans MLflow, superviser avec Grafana et consulter le lignage dans OpenMetadata. |
+
+### Revue d’une alerte
+
+![File d’alertes PaySim et fiche de revue avec score, montant et décision](docs/screenshots/revue-alerte.png)
+
+### Évaluation du modèle
+
+![Matrice de confusion, comparaison des modèles et répartition des alertes par segment](docs/screenshots/evaluation-modele.png)
+
+<details>
+<summary>Voir l’écran des sources de données</summary>
+
+![Sélection entre import CSV, instantané Gold, suivi du cluster et données de démonstration](docs/screenshots/sources-donnees.png)
+
+</details>
+
+## Architecture
 
 ```mermaid
 flowchart LR
-  CSV[Historique CSV] --> B[Delta Bronze]
-  Replay[Rejeu CSV] --> Connect[Kafka Connect]
-  Connect --> Kafka --> B
-  B --> Q[Great Expectations et Spark]
-  Q --> Silver[Delta Silver]
-  Silver --> ML[Spark MLlib]
-  ML --> MF[MLflow]
-  Silver --> Gold[Delta Gold et cube Spark SQL]
-  ML --> Gold
-  Gold --> Console[Console FraudShield]
-  Gold --> BI[PostgreSQL et Superset]
-  Airflow --> Q
-  Airflow --> ML
-  Engine[Pipeline] --> Monitoring[Prometheus et Grafana]
+    CSV["Historique CSV"] --> Bronze["Delta Lake · Bronze"]
+    Replay["Rejeu de transactions"] --> Kafka["Kafka Connect et Kafka"]
+    Kafka --> Stream["Spark Structured Streaming"]
+    Stream --> Bronze
+    Bronze --> Silver["Silver · validation et dédoublonnage"]
+    Silver --> ML["Spark MLlib · entraînement et score"]
+    ML --> Tracking["MLflow"]
+    ML --> Gold["Gold · scores et agrégats"]
+    Gold --> Console["Console FraudShield"]
+    Gold --> PG["PostgreSQL"]
+    PG --> BI["Superset"]
+    Airflow["Airflow"] -. orchestre .-> ML
+    Airflow -. planifie la rétention .-> Gold
 ```
 
-En mode Lambda, le chargement historique et le flux écrivent dans la table Bronze avec une provenance distincte. Silver réconcilie les opérations par identifiant. La couche Gold consolide les transactions qualifiées et leurs prédictions pour servir les indicateurs. Le retour analyste de la console est stocké dans le navigateur et reste indépendant de l’entraînement.
+**Traitement.** Le flux et le lot partagent la réconciliation par identifiant. Great Expectations valide les données, puis Silver pseudonymise les comptes. La régression logistique et la forêt aléatoire sont entraînées avec une pondération de la classe positive. Les variables excluent les soldes après transaction.
 
-## Vérifier les résultats locaux
+**Services.** [Airflow](http://127.0.0.1:18080/) orchestre les traitements, [MLflow](http://127.0.0.1:15000/) conserve les expériences et [Grafana](http://127.0.0.1:13000/) visualise les métriques Prometheus. Le profil BI expose [Superset](http://127.0.0.1:18088/). Le [guide de gouvernance](cluster/governance/README.md) décrit OpenMetadata et les règles de rétention Delta.
 
-```powershell
-node model/verify.js
-```
+## Résultats PaySim
 
-La forêt aléatoire a été sélectionnée sur la validation chronologique. Sur les 6 400 observations du test synthétique final, elle a signalé 156 transactions, dont 71 fraudes. Le test contient 117 fraudes. Le rappel est de 60,68 %, la précision de 45,51 %, le F1 de 0,5201 et l’aire sous la courbe précision-rappel de 0,3685. Les montants sont exprimés en unités monétaires du simulateur. Les résultats concernent le générateur livré. L’entraînement distribué suit son propre protocole et produit son propre export.
+| Indicateur | Échantillon | Fichier intégral |
+| --- | ---: | ---: |
+| Transactions traitées | 150 000 | 6 362 620 |
+| Alertes Gold, tous segments | 206 | 8 626 |
+| Seuil sélectionné pour la forêt | 0,71 | 0,83 |
+| Fraudes détectées sur le test indépendant | 50 sur 53 | 1 645 sur 1 654 |
+| Faux positifs sur le test indépendant | 0 | 11 |
 
-[Description du modèle local et protocole de reproduction](model/README.md)
+Le rejeu de **16 transactions historiques PaySim** via Kafka a conservé les **150 000 transactions et 206 alertes** de l’échantillon après dédoublonnage. Sur la validation intégrale, la forêt a obtenu une PR-AUC de **0,9983**, et la régression logistique une PR-AUC de **0,4480**. Le benchmark intégral a été exécuté en mode Spark `local[2]`. PaySim simule des transactions financières et l’échantillonnage réduit l’historique observable par compte. [Jeu de données Kaggle](https://www.kaggle.com/datasets/ealaxi/paysim1) · [Relevé de recette](dossier/Recette-PaySim.json)
 
-## Résultats de la démonstration Docker
-
-Le premier DAG a terminé avec succès. Great Expectations a validé quatre contrôles et MLflow a enregistré les deux candidats Spark. Le rejeu de 16 opérations historiques conserve le total de 3 072 transactions. Une opération inédite fait passer Gold à 3 073 transactions et 582 alertes. Le premier micro-lot a pris 46,7 secondes sur le poste de test. Cette recette porte sur le générateur distribué à petite échelle.
-
-Dans la console, importer l’[instantané Gold vérifié](dossier/Instantane-Gold.json) depuis **Sources de données** pour consulter les agrégats et les métriques Spark de cette exécution. Les deux pipelines MLlib entraînés sont livrés dans `model/mllib-recette`, avec leur [manifeste de sélection](model/mllib-recette/active.json). Un nouveau DAG entraîne et publie les candidats à partir du jeu configuré sur le cluster.
+Pour vérifier le modèle de démonstration intégré avec Node.js, exécutez `node model/verify.js`. Pour reproduire les mesures Spark, utilisez les [procédures du cluster](cluster/README.md). Le CSV intégral se télécharge depuis Kaggle, et les secrets et volumes Docker se créent sur le poste.
 
 ## Dossier de soutenance
 
+- [Cahier des charges renseigné](Cahier-des-charges-FraudShield-renseigne.pdf)
 - [Rapport technique](dossier/Rapport-technique.pdf)
-- [Présentation](dossier/Soutenance.pptx)
-- [Proposition de projet](dossier/Proposition-de-projet.pdf)
-- [Fiche individuelle à renseigner](dossier/Contribution-individuelle.pdf)
-
-Le dossier de code peut être placé dans un dépôt Git du trinôme. La fiche de proposition et les contributions demandent la validation du professeur et les renseignements du groupe.
-
-
+- [Présentation de soutenance](dossier/Soutenance.pptx)
+- [Proposition de projet](dossier/Proposition-de-projet.pdf) et [fiche de contribution](dossier/Contribution-individuelle.pdf)
+- [Modèle de démonstration reproductible](model/README.md) et [scripts du pipeline](cluster/jobs/)
